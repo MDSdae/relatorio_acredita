@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Briefing Executivo</title><style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
+
+    * {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --page-w: 210mm;
+        --page-h: 297mm;
+        --page-padding: 8mm;
+        --page-margin: 6mm auto;
+        --gap: 10px;
+
+        --radius: 20px;
+        --radius-sm: 10px;
+        --radius-md: 14px;
+        --radius-lg: 18px;
+
+        --font-family: 'Inter', sans-serif;
+        --font-title: 24px;
+        --font-section: 11px;
+        --font-subsection: 9px;
+        --font-label: 14px;
+        --font-value-xl: 27px;
+        --font-value-lg: 26px;
+        --font-value-md: 22px;
+        --font-value-sm: 19px;
+        --font-desc: 12px;
+        --font-source: 8px;
+        --font-table: 10px;
+        --font-kicker: 8px;
+        --font-chip: 8px;
+
+        --color-bg-body: #E2E8F0;
+        --color-bg-page: #FFFFFF;
+        --color-bg-soft: #F8FAFC;
+        --color-primary: #001F4D;
+        --color-primary-dark: #001F4D;
+        --color-accent: #6F9E1F;
+        --color-warning: #FFD700;
+        --color-text: #1E293B;
+        --color-text-soft: #64748B;
+        --color-line: #E2E8F0;
+        --color-white: #FFFFFF;
+        --color-chip-bg: #EEF2F7;
+        --color-row-alt: #FAFCFE;
+
+        --shadow-strong: 0 12px 30px rgba(15, 23, 42, 0.10);
+        --shadow-soft: 0 6px 16px rgba(15, 23, 42, 0.07);
+        --shadow-page: 0 12px 28px rgba(0,0,0,0.10);
+
+        --header-padding: 14px 18px;
+        --panel-padding: 12px;
+        --card-padding: 12px 13px 11px;
+        --card-padding-compact: 11px 12px 10px;
+        --card-padding-micro: 10px 11px 9px;
+        --card-padding-hero: 10px 12px 9px;
+
+        --card-min-h: 92px;
+        --card-min-h-compact: 82px;
+        --card-min-h-micro: 72px;
+        --card-min-h-hero: 100px;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-family);
+        color: var(--color-text);
+        background: var(--color-bg-body);
+    }
+
+    .page {
+        width: var(--page-w);
+        min-height: var(--page-h);
+        margin: var(--page-margin);
+        padding: var(--page-padding);
+        background: var(--color-bg-page);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-page);
+        overflow: hidden;
+    }
+
+    .header {
+        background: var(--color-primary);
+        color: var(--color-white);
+        padding: var(--header-padding);
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--gap);
+        box-shadow: var(--shadow-strong);
+    }
+
+    .header h1 {
+        margin: 0 0 6px;
+        font-size: var(--font-title);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.6px;
+        color: var(--color-white);
+    }
+
+    .header p {
+        margin: 0;
+        font-size: 10.5px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: rgba(255,255,255,.92);
+    }
+
+    .section-title {
+        margin: 14px 0 10px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        background: var(--color-primary);
+        color: var(--color-white);
+        font-size: var(--font-section);
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: .3px;
+        text-transform: uppercase;
+    }
+
+    .subsection-title {
+        margin: 0 0 8px;
+        color: var(--color-primary);
+        font-size: 22px ;
+        font-weight: 900;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+
+    .grid {
+        display: grid;
+        gap: var(--gap);
+        margin-bottom: var(--gap);
+        align-items: stretch;
+    }
+
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-top { grid-template-columns: .92fr .92fr 1.16fr; }
+    .grid-bottom { grid-template-columns: 1fr 1fr 1fr; }
+
+    .panel,
+    .card,
+    .state-card,
+    .inst-card-side {
+        background: var(--color-bg-page);
+        border: 1px solid rgba(0,0,0,.05);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .panel {
+        padding: var(--panel-padding);
+        border-radius: var(--radius);
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: var(--card-min-h);
+        padding: var(--card-padding);
+        border-radius: var(--radius);
+    }
+
+    .card.hero {
+        min-height: var(--card-min-h-hero);
+        padding: var(--card-padding-hero);
+    }
+
+    .card.compact {
+        min-height: var(--card-min-h-compact);
+        padding: var(--card-padding-compact);
+    }
+
+    .card.micro {
+        min-height: var(--card-min-h-micro);
+        padding: var(--card-padding-micro);
+    }
+
+    .card-highlight {
+        background: var(--color-accent);
+        border: none;
+        box-shadow: var(--shadow-strong);
+    }
+
+    .card-label {
+        margin-bottom: 6px;
+        color: var(--color-text-soft);
+        font-size: var(--font-label);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+
+    .card-value {
+        margin-bottom: 5px;
+        color: var(--color-primary);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -.8px;
+        word-break: break-word;
+    }
+
+    .value-xl { font-size: var(--font-value-xl); }
+    .value-lg { font-size: var(--font-value-lg); }
+    .value-md { font-size: var(--font-value-md); }
+    .value-sm { font-size: var(--font-value-sm); }
+
+    .card-desc {
+        margin-top: auto;
+        color: #475569;
+        font-size: var(--font-desc);
+        font-weight: 500;
+        line-height: 1.1;
+    }
+
+    .card-source {
+        margin-top: 6px;
+        color: var(--color-text-soft);
+        font-size: var(--font-source);
+        line-height: 1.25;
+    }
+
+    .kicker {
+        margin-bottom: 4px;
+        color: var(--color-text-soft);
+        font-size: var(--font-kicker);
+        font-weight: 800;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+    }
+
+    .card-highlight .card-label,
+    .card-highlight .card-value,
+    .card-highlight .card-desc,
+    .card-highlight .card-source,
+    .card-highlight .part-label,
+    .card-highlight .now {
+        color: var(--color-white);
+    }
+
+    .inst-card-side {
+        min-height: 100px;
+        padding: 11px;
+        border-radius: var(--radius);
+    }
+
+    .inst-main-side {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 12px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background: var(--color-bg-soft);
+    }
+
+    .bnb-value-side {
+        margin: 3px 0 2px;
+        color: var(--color-accent);
+        font-size: 20px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -.4px;
+    }
+
+    .others-wrap-side {
+        margin-top: 6px;
+        padding: 6px 7px;
+        font-size: 16px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-sm);
+        background: var(--color-bg-page);
+    }
+
+    .others-title-side {
+        margin-bottom: 4px;
+        color: var(--color-text-soft);
+        font-size: 6.5px;
+        font-weight: 800;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+    }
+
+    .others-box-side {
+        display: grid;
+        font-size: 12px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 3px;
+    }
+
+    .inst-item-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 26px;
+        padding: 3px;
+        border: 1px solid var(--color-line);
+        border-radius: 7px;
+        background: var(--color-bg-soft);
+        text-align: center;
+    }
+
+    .inst-item-side .nome {
+        margin-bottom: 1px;
+        color: var(--color-text-soft);
+        font-size: 5px;
+        font-weight: 800;
+        line-height: 1.05;
+        text-transform: uppercase;
+    }
+
+    .inst-item-side .pct {
+        color: var(--color-primary-dark);
+        font-size: 7.5px;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .part {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 6px;
+    }
+
+    .part-label {
+        color: var(--color-text-soft);
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+    }
+
+    .now {
+        color: var(--color-primary);
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .prev {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .chip {
+        padding: 2px 6px;
+        border: 1px solid var(--color-line);
+        border-radius: 999px;
+        background: var(--color-chip-bg);
+        color: var(--color-primary-dark);
+        font-size: var(--font-chip);
+        font-weight: 700;
+    }
+
+    .state-card {
+        padding: 12px 12px 9px;
+        border-radius: var(--radius-lg);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: var(--font-table);
+        table-layout: fixed;
+    }
+
+    thead th {
+        padding: 12px 11px;
+        border-bottom: 2px solid var(--color-line);
+        background: var(--color-bg-soft);
+        color: var(--color-text-soft);
+        text-align: left;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .45px;
+        text-transform: uppercase;
+    }
+
+    thead th:first-child { border-top-left-radius: var(--radius-sm); }
+    thead th:last-child { border-top-right-radius: var(--radius-sm); }
+
+    tbody td {
+        padding: 8px 8px;
+        border-bottom: 1px solid #F1F5F9;
+        vertical-align: middle;
+        color: var(--color-text);
+    }
+
+    tbody tr:nth-child(even) {
+        background: var(--color-row-alt);
+    }
+
+    .state-cell {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 34px;
+        white-space: nowrap;
+    }
+
+    .state-name {
+        color: var(--color-primary);
+        font-weight: 800;        
+        font-size: 12px;
+        line-height: 1.1;
+    }
+
+    .uf-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 18px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: var(--color-warning);
+        color: var(--color-primary-dark);
+        font-size: 8px;
+        font-weight: 900;
+        flex: 0 0 auto;
+    }
+
+    .td-metric {
+        color: #17345F;
+        font-weight: 700;        
+        font-size: 12px;
+        line-height: 1.1;
+    }
+
+    .metric-main {
+        display: block;
+        white-space: nowrap;
+    }
+
+    .metric-sub {
+        display: block;
+        margin-top: 3px;
+        color: var(--color-text-soft);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    @media print {
+        body {
+            background: none !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0;
+            padding: var(--page-padding);
+            border-radius: 0;
+            box-shadow: none;
+            page-break-after: always;
+            background: var(--color-bg-page) !important;
+        }
+
+        .page,
+        .header,
+        .section-title,
+        .panel,
+        .card,
+        .state-card,
+        table,
+        thead th,
+        tbody tr:nth-child(even) {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
+    
+    * { box-sizing:border-box; }
+    body, table, svg { font-family:var(--font-family); }
+    .page, .page * { font-family:inherit; }
+    /* Pesos originais do notebook de backup; a mesma hierarquia nos novos blocos. */
+    .header h1, .section-title, .subsection-title, .card-value { font-weight:900; }
+    .card-label, .state-table th, .state-table td:first-child, .map-panel h2 { font-weight:800; }
+    .page { width:210mm; padding:7mm; min-height:297mm; overflow:visible; }
+    .header { margin-bottom:10px; padding:13px 17px; }
+    .header h1 { font-size:24px; }
+    .header p { font-size:10px; }
+    .section-title { margin:10px 0 8px; padding:7px 10px; font-size:14px; }
+    .subsection-title { font-size:14px; margin:7px 0; }
+    .grid + .subsection-title { margin-top:20px; }
+    .grid { gap:8px; margin-bottom:8px; }
+    .card { min-height:86px; padding:10px 11px; border-radius:16px; }
+    .card-label { font-size:10px; line-height:1.25; margin-bottom:6px; letter-spacing:.5px; }
+    .card-value { font-size:24px; line-height:1.05; letter-spacing:-.8px; margin-bottom:4px; }
+    .percentual-mulheres .card-value { font-size:36px; }
+    .card-desc { font-size:10px; line-height:1.25; }
+    .card-source { font-size:7px; line-height:1.2; margin-top:4px; }
+    .acredita-valor .card-desc {font-size:13px; font-weight:700; color:#17345F;}
+    .perfil-linha { display:flex; justify-content:space-between; align-items:center; margin:4px 0; }
+    .perfil-linha span { font-size:12px; font-weight:800; }
+    .perfil-linha b { font-size:24px; font-weight:900; letter-spacing:-.8px; color:#001F4D; }
+    .inst { display:flex; flex-wrap:wrap; gap:4px; }
+    .inst span { font-size:8px; padding:3px 4px; background:#EEF2F7; border-radius:5px; }
+    .instituicoes .card-value { font-size:22px; color:#6F9E1F; }
+    .employment .card { min-height:100px; }
+    .employment .card-value { font-size:25px; }
+    .page:first-child .grid { gap:9px; margin-bottom:9px; }
+    .page:first-child .card { padding:8px 12px; min-height:86px; }
+    .page:first-child .card-source:empty { display:none; }
+    .page:first-child .card-source { font-size:7.5px; margin-top:auto; padding-top:4px; }
+    .page:first-child .card-desc { margin-top:0; }
+    .page:first-child .card-desc:empty { display:none; }
+    .page:first-child .grid:nth-of-type(3) .card,
+    .page:first-child .grid:nth-of-type(4) .card { min-height:108px; }
+    .page:first-child .grid:nth-of-type(3) .card-desc,
+    .page:first-child .grid:nth-of-type(4) .card-desc { margin-top:auto; }
+    .page:first-child .perfil-linha { margin:2px 0; }
+    .page:first-child .inst { display:grid; grid-template-columns:1fr 1fr 1.55fr; gap:3px; }
+    .page:first-child .inst span { padding:2px 3px; font-size:8px; line-height:1.12; }
+    .page:first-child .instituicoes .card-label { margin-bottom:3px; }
+    .page:first-child .card { text-align:center; }
+    .page:first-child .card-label { text-wrap:balance; }
+    .page:first-child .card-value { margin-block:auto; padding-block:3px; }
+    .page:first-child .card-source,
+    .page:first-child .grid:nth-of-type(3) .card-desc,
+    .page:first-child .grid:nth-of-type(4) .card-desc { margin-top:0; }
+    .page:first-child .mei-base { grid-template-columns:repeat(2,minmax(0,1fr)); width:calc((200% - 9px)/3); margin-inline:auto; }
+    .page:first-child .mei-topo .card-label { min-height:25px; display:grid; align-items:center; }
+    .page:first-child .mei-topo .card, .page:first-child .mei-base .card { min-height:88px; padding:7px 9px; }
+    .page:first-child .card-label { margin-bottom:2px; }
+    .page:first-child .instituicoes .card-value { padding-block:0; }
+    .page:first-child .card-desc { text-wrap:balance; }
+    .page:first-child .employment .card-label { min-height:25px; }
+    .page:first-child .employment { margin-bottom:0; }
+    .map-data th:first-child { width:34%; }
+    .map-data th:nth-child(2) { width:40%; }
+    .page:first-child { padding-bottom:4mm; }
+    .employment .card:first-child .card-desc { line-height:1.15; }
+    .resumo-uf { gap:9px; margin-bottom:12px; }
+    .resumo-uf .card { text-align:center; min-height:108px; padding:10px 8px; }
+    .resumo-uf .card-label { margin-bottom:5px; }
+    .resumo-uf .card-value { font-size:23px; margin:4px 0 7px; }
+    .resumo-uf .card-desc { margin:0; text-wrap:balance; }
+    .resumo-uf .card-source:empty { display:none; }
+    .state-table { padding:12px; border-radius:20px; border:1px solid #E2E8F0; }
+    .state-table table { table-layout:fixed; width:100%; }
+    .state-table thead th { font-size:12px; padding:12px 11px; line-height:1.3; }
+    .state-table tbody td { font-size:12px; padding:8px; line-height:1.1; vertical-align:middle; }
+    .state-table td:first-child { font-weight:800; color:#001F4D; }
+    .state-name-row { display:flex; align-items:center; gap:8px; min-height:34px; white-space:nowrap; }
+    .state-table small { display:block; font-size:11px; font-weight:600; line-height:1.2; margin-top:3px; white-space:nowrap; color:#64748B; }
+    .state-table b { white-space:nowrap; font-weight:700; color:#17345F; }
+    .uf-badge { min-width:28px; height:18px; font-size:8px; padding:0 6px; flex-shrink:0; }
+    .state-table thead { display:table-header-group; }
+    .state-table tr { break-inside:avoid; page-break-inside:avoid; }
+    .map-panel { border:1px solid #E2E8F0; border-radius:15px; margin:10px 0; padding:9px 12px; break-inside:avoid; }
+    .map-panel h2 { color:#001F4D; font-size:14px; margin:0 0 6px; }
+    .map-row { display:grid; grid-template-columns:255px 1fr; align-items:center; gap:10px; }
+    .map-row svg { width:255px; height:235px; }
+    .map-data th { padding:12px 6px; font-size:12px; font-weight:800; line-height:1.3; }
+    .map-data td { padding:10px 6px; font-size:12px; line-height:1.1; font-weight:700; color:#17345F; white-space:nowrap; }
+    .map-data th:first-child { width:38%; }
+    .map-data td:first-child { font-weight:800; color:#001F4D; }
+    .map-data tbody td:last-child { font-size:11px; font-weight:600; color:#64748B; }
+    .map-data td:not(:first-child),.map-data th:not(:first-child) { text-align:right; }
+    .map-data tfoot td { font-weight:bold; border-top:1px solid #CAD8E8; }
+    .map-data i { width:8px; height:8px; display:inline-block; margin-right:4px; }
+    .footer { font-size:8px; color:#64748B; margin-top:8px; }
+    @page { size:A4; margin:0; }
+    @media print { .page { break-after:page; margin:0; width:210mm; min-height:297mm; box-shadow:none; } .page:last-child { break-after:auto; page-break-after:auto; } .card,.grid { break-inside:avoid; } }
+    </style></head><body>
+      <div class="page"><div class="header"><h1>Briefing Executivo - Acredita</h1><p>Posição: Dezembro/2026 - Referência: Novembro/2026</p><p>• Fontes: SISEC/MDS.</p></div><div class="section-title">1 - Painel do Empreendedorismo</div>
+      <div class="grid grid-3">
+      <div class="card  acredita-valor"><div class="card-label">Acredita no Primeiro Passo — Volume Contratado</div><div class="card-value" title="">R$ 4,19 bilhões</div><div class="card-desc">Ticket médio: R$ 8,1 mil</div><div class="card-source"></div></div>
+      <div class="card  "><div class="card-label">Acredita no Primeiro Passo — Total de Operações</div><div class="card-value" title="514.153">514,15 mil</div><div class="card-desc"></div><div class="card-source"></div></div>
+      <div class="card"><div class="card-label">Perfil dos Beneficiários</div>
+      <div class="perfil-linha"><span>Mulheres</span><b>357,08 mil</b></div>
+      <div class="perfil-linha"><span>Homens</span><b>157,08 mil</b></div></div></div>
+      <div class="grid grid-3">
+      <div class="card card-highlight percentual-mulheres"><div class="card-label">Percentual de mulheres</div><div class="card-value" title="">69,45%</div><div class="card-desc">Participação no perfil dos beneficiários</div><div class="card-source"></div></div>
+      <div class="card  "><div class="card-label">Taxa média de inadimplência</div><div class="card-value" title="">2,69%</div><div class="card-desc">fev/2026 a nov/2026</div><div class="card-source"></div></div>
+      <div class="card instituicoes"><div class="card-label">Instituições Financeiras<br>Microcrédito Urbano</div><div class="card-value">BNB: 98,25%</div><div class="inst"><span>BASA<br><b>1,54%</b></span><span>BADESPI<br><b>0,07%</b></span><span>DESENVOLVE RN<br><b>0,1%</b></span><span>BB<br><b>0,04%</b></span><span>BANPARÁ<br><b><0,01%</b></span></div></div></div><div class="section-title">2 - Painel de Indicadores</div><div class="subsection-title">Seção 1 — FGO Acredita</div><div class="grid grid-3">
+      <div class="card  "><div class="card-label">Volume contratado FGO Acredita</div><div class="card-value" title="">R$ 73,14 milhões</div><div class="card-desc"></div><div class="card-source">Fonte: Banco do Brasil — Dashboard FGO Acredita</div></div>
+      <div class="card  "><div class="card-label">Operações FGO Acredita</div><div class="card-value" title="16.211">16,21 mil</div><div class="card-desc"></div><div class="card-source">Fonte: Banco do Brasil — Dashboard FGO Acredita</div></div>
+      <div class="card  "><div class="card-label">Ticket médio FGO Acredita</div><div class="card-value" title="">R$ 4,5 mil</div><div class="card-desc"></div><div class="card-source">Fonte: Banco do Brasil — Dashboard FGO Acredita</div></div></div><div class="subsection-title">Seção 2 — MEIs</div><div class="grid grid-3 mei-topo">
+      <div class="card card-highlight "><div class="card-label">MEIs - TOTAL BRASIL</div><div class="card-value" title="17.800.000">17,8 milhões</div><div class="card-desc"></div><div class="card-source">Fonte: Receita Federal</div></div>
+      <div class="card  "><div class="card-label">MEIs — Total do CadÚnico</div><div class="card-value" title="5.041.699">5,04 milhões</div><div class="card-desc"></div><div class="card-source">Fonte: DataSebrae / Perfil Produtivo — Painel MEI CadÚnico</div></div>
+      <div class="card  "><div class="card-label">MEIs — Pós-CadÚnico</div><div class="card-value" title="2.968.257">2,97 milhões</div><div class="card-desc"></div><div class="card-source">Fonte: DataSebrae / Perfil Produtivo — Painel MEI CadÚnico</div></div>
+      </div><div class="grid grid-2 mei-base">
+      <div class="card  "><div class="card-label">MEI — Beneficiários do Bolsa Família</div><div class="card-value" title="2.069.874">2,07 milhões</div><div class="card-desc"></div><div class="card-source">Fonte: DataSebrae / Perfil Produtivo — Painel MEI CadÚnico</div></div>
+      <div class="card  "><div class="card-label">MEI — Beneficiários do BPC</div><div class="card-value" title="299.555">299,56 mil</div><div class="card-desc"></div><div class="card-source">Fonte: DataSebrae / Perfil Produtivo — Painel MEI CadÚnico</div></div>
+      </div><div class="subsection-title">Seção 3 — Indicadores Complementares</div><div class="grid grid-3">
+      <div class="card  "><div class="card-label">CadÚnico — Famílias cadastradas</div><div class="card-value" title="43.612.462">43,61 milhões</div><div class="card-desc">11/2026</div><div class="card-source">Fonte: CECAD/CADÚNICO</div></div>
+      <div class="card  "><div class="card-label">CadÚnico — Pessoas cadastradas</div><div class="card-value" title="98.314.139">98,31 milhões</div><div class="card-desc">11/2026</div><div class="card-source">Fonte: CECAD/CADÚNICO</div></div>
+      <div class="card  "><div class="card-label">Saída do Bolsa Família por renda</div><div class="card-value" title="">3,34 milhões</div><div class="card-desc">Famílias com superação da linha de elegibilidade por renda.</div><div class="card-source">Fonte: MDS/FACOLNI</div></div></div><div class="section-title">3 - Painel do Emprego</div><div class="grid grid-3 employment">
+      <div class="card  "><div class="card-label">CAGED — saldo líquido (Agosto/2026)</div><div class="card-value" title="1.134.033">1,13 milhões</div><div class="card-desc">2025: 1,28 milhões<br>2024: 1,68 milhões<br>2023: 1,46 milhões</div><div class="card-source">Fonte: SAGICAD/MDS</div></div>
+      <div class="card  "><div class="card-label">CadÚnico — saldo no emprego (Agosto/2026)</div><div class="card-value" title="1.117.980">1,12 milhões</div><div class="card-desc"></div><div class="card-source">Fonte: SAGICAD/MDS</div></div>
+      <div class="card  "><div class="card-label">Bolsa Família — saldo no emprego (Agosto/2026)</div><div class="card-value" title="856.449">856,45 mil</div><div class="card-desc"></div><div class="card-source">Fonte: SAGICAD/MDS</div></div></div></div>
+      <div class="page"><div class="header"><h1>Resultados por Estado</h1><p>Comparativo consolidado por UF</p></div><div class="grid grid-3 resumo-uf">
+      <div class="card  "><div class="card-label">Procred 360</div><div class="card-value" title="">R$ 8,18 bilhões</div><div class="card-desc">262 mil operações • Ticket: R$ 31,2 mil</div><div class="card-source"></div></div>
+      <div class="card  "><div class="card-label">PRONAF B 2025/2026</div><div class="card-value" title="">R$ 10,47 bilhões</div><div class="card-desc">1.378 mil operações • Ticket: R$ 7,6 mil</div><div class="card-source"></div></div>
+      <div class="card card-highlight "><div class="card-label">Total dos programas</div><div class="card-value" title="">R$ 22,8 bilhões</div><div class="card-desc">2.154 operações</div><div class="card-source">Acredita, Procred 360 e PRONAF B</div></div>
+      </div><div class="state-table"><table>
+      <thead><tr><th style="width:24%">Estado</th><th>Acredita no Primeiro Passo</th><th>Procred 360</th><th>PRONAF B</th><th>Total dos Programas</th></tr></thead>
+      <tbody><tr><td><div class="state-name-row"><span class="uf-badge">AC</span><span>Acre</span></div></td><td><b>R$ 5,38 mi</b><small>1.159 operações</small></td><td><b>R$ 21,99 mi</b><small>672 operações</small></td><td><b>R$ 104,74 mi</b><small>8.699 operações</small></td><td><b>R$ 132,11 mi</b><small>10.530 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">AL</span><span>Alagoas</span></div></td><td><b>R$ 128,29 mi</b><small>13.191 operações</small></td><td><b>R$ 91,79 mi</b><small>2.919 operações</small></td><td><b>R$ 454,26 mi</b><small>54.320 operações</small></td><td><b>R$ 674,33 mi</b><small>70.430 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">AP</span><span>Amapá</span></div></td><td><b>R$ 4,86 mi</b><small>1.016 operações</small></td><td><b>R$ 20,51 mi</b><small>486 operações</small></td><td><b>R$ 58,11 mi</b><small>4.658 operações</small></td><td><b>R$ 83,48 mi</b><small>6.160 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">AM</span><span>Amazonas</span></div></td><td><b>R$ 8,49 mi</b><small>1.911 operações</small></td><td><b>R$ 78,12 mi</b><small>2.352 operações</small></td><td><b>R$ 72,4 mi</b><small>6.964 operações</small></td><td><b>R$ 159 mi</b><small>11.227 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">BA</span><span>Bahia</span></div></td><td><b>R$ 619,88 mi</b><small>73.597 operações</small></td><td><b>R$ 605,56 mi</b><small>19.169 operações</small></td><td><b>R$ 2,23 bi</b><small>303.118 operações</small></td><td><b>R$ 3,46 bi</b><small>395.884 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">CE</span><span>Ceará</span></div></td><td><b>R$ 1,06 bi</b><small>150.673 operações</small></td><td><b>R$ 300,53 mi</b><small>9.270 operações</small></td><td><b>R$ 1,27 bi</b><small>170.232 operações</small></td><td><b>R$ 2,63 bi</b><small>330.175 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">DF</span><span>Distrito Federal</span></div></td><td><b>R$ 177,72 mil</b><small>90 operações</small></td><td><b>R$ 115,12 mi</b><small>3.268 operações</small></td><td><b>R$ 1,88 mi</b><small>144 operações</small></td><td><b>R$ 117,18 mi</b><small>3.502 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">ES</span><span>Espírito Santo</span></div></td><td><b>R$ 21,3 mi</b><small>2.529 operações</small></td><td><b>R$ 102,09 mi</b><small>3.446 operações</small></td><td><b>R$ 13,88 mi</b><small>2.179 operações</small></td><td><b>R$ 137,27 mi</b><small>8.154 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">GO</span><span>Goiás</span></div></td><td><b>R$ 102,9 mil</b><small>23 operações</small></td><td><b>R$ 421,4 mi</b><small>13.246 operações</small></td><td><b>R$ 41,96 mi</b><small>2.947 operações</small></td><td><b>R$ 463,46 mi</b><small>16.216 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">MA</span><span>Maranhão</span></div></td><td><b>R$ 112,03 mi</b><small>15.197 operações</small></td><td><b>R$ 217,93 mi</b><small>6.145 operações</small></td><td><b>R$ 987,72 mi</b><small>133.149 operações</small></td><td><b>R$ 1,32 bi</b><small>154.491 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">MT</span><span>Mato Grosso</span></div></td><td><b>R$ 45,05 mil</b><small>11 operações</small></td><td><b>R$ 145,02 mi</b><small>4.324 operações</small></td><td><b>R$ 16,82 mi</b><small>1.238 operações</small></td><td><b>R$ 161,88 mi</b><small>5.573 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">MS</span><span>Mato Grosso do Sul</span></div></td><td><b>R$ 8,4 mil</b><small>4 operações</small></td><td><b>R$ 152,74 mi</b><small>4.890 operações</small></td><td><b>R$ 22,97 mi</b><small>1.718 operações</small></td><td><b>R$ 175,72 mi</b><small>6.612 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">MG</span><span>Minas Gerais</span></div></td><td><b>R$ 455,81 mi</b><small>48.737 operações</small></td><td><b>R$ 971,61 mi</b><small>32.020 operações</small></td><td><b>R$ 883,54 mi</b><small>119.419 operações</small></td><td><b>R$ 2,31 bi</b><small>200.176 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">PR</span><span>Paraná</span></div></td><td><b>R$ 26,2 mil</b><small>6 operações</small></td><td><b>R$ 611,27 mi</b><small>20.843 operações</small></td><td><b>R$ 1 mi</b><small>51 operações</small></td><td><b>R$ 612,29 mi</b><small>20.900 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">PB</span><span>Paraíba</span></div></td><td><b>R$ 410,7 mi</b><small>41.844 operações</small></td><td><b>R$ 138,87 mi</b><small>4.709 operações</small></td><td><b>R$ 810,12 mi</b><small>105.747 operações</small></td><td><b>R$ 1,36 bi</b><small>152.300 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">PA</span><span>Pará</span></div></td><td><b>R$ 41,64 mi</b><small>9.286 operações</small></td><td><b>R$ 190,86 mi</b><small>5.513 operações</small></td><td><b>R$ 292,65 mi</b><small>26.637 operações</small></td><td><b>R$ 525,16 mi</b><small>41.436 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">PE</span><span>Pernambuco</span></div></td><td><b>R$ 407,67 mi</b><small>45.570 operações</small></td><td><b>R$ 270,3 mi</b><small>8.378 operações</small></td><td><b>R$ 1,07 bi</b><small>140.313 operações</small></td><td><b>R$ 1,75 bi</b><small>194.261 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">PI</span><span>Piauí</span></div></td><td><b>R$ 414,65 mi</b><small>50.727 operações</small></td><td><b>R$ 141,67 mi</b><small>4.208 operações</small></td><td><b>R$ 1,15 bi</b><small>175.151 operações</small></td><td><b>R$ 1,7 bi</b><small>230.086 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">RN</span><span>Rio Grande do Norte</span></div></td><td><b>R$ 288,19 mi</b><small>33.160 operações</small></td><td><b>R$ 120,81 mi</b><small>3.836 operações</small></td><td><b>R$ 539,13 mi</b><small>71.192 operações</small></td><td><b>R$ 948,13 mi</b><small>108.188 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">RS</span><span>Rio Grande do Sul</span></div></td><td><b>R$ 1,5 mil</b><small>1 operações</small></td><td><b>R$ 331,91 mi</b><small>12.236 operações</small></td><td><b>R$ 557,18 mil</b><small>47 operações</small></td><td><b>R$ 332,46 mi</b><small>12.284 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">RJ</span><span>Rio de Janeiro</span></div></td><td><b>R$ 15,4 mil</b><small>5 operações</small></td><td><b>R$ 450,64 mi</b><small>14.623 operações</small></td><td><small>Sem dados</small></td><td><b>R$ 450,66 mi (parcial)</b><small>14.628 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">RO</span><span>Rondônia</span></div></td><td><b>R$ 2,2 mi</b><small>489 operações</small></td><td><b>R$ 47,13 mi</b><small>1.598 operações</small></td><td><b>R$ 70,88 mi</b><small>5.380 operações</small></td><td><b>R$ 120,22 mi</b><small>7.467 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">RR</span><span>Roraima</span></div></td><td><b>R$ 1,49 mi</b><small>346 operações</small></td><td><b>R$ 16,52 mi</b><small>495 operações</small></td><td><b>R$ 15,2 mi</b><small>1.337 operações</small></td><td><b>R$ 33,21 mi</b><small>2.178 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">SC</span><span>Santa Catarina</span></div></td><td><b>R$ 1,65 mil</b><small>1 operações</small></td><td><b>R$ 320,76 mi</b><small>10.682 operações</small></td><td><b>R$ 72 mil</b><small>5 operações</small></td><td><b>R$ 320,83 mi</b><small>10.688 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">SE</span><span>Sergipe</span></div></td><td><b>R$ 201,39 mi</b><small>24.430 operações</small></td><td><b>R$ 94,89 mi</b><small>2.666 operações</small></td><td><b>R$ 304,05 mi</b><small>39.604 operações</small></td><td><b>R$ 600,33 mi</b><small>66.700 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">SP</span><span>São Paulo</span></div></td><td><b>R$ 149,97 mil</b><small>27 operações</small></td><td><b>R$ 2,11 bi</b><small>67.378 operações</small></td><td><b>R$ 1,52 mi</b><small>101 operações</small></td><td><b>R$ 2,11 bi</b><small>67.506 operações</small></td></tr><tr><td><div class="state-name-row"><span class="uf-badge">TO</span><span>Tocantins</span></div></td><td><b>R$ 589,33 mil</b><small>123 operações</small></td><td><b>R$ 90,72 mi</b><small>2.977 operações</small></td><td><b>R$ 59,94 mi</b><small>4.507 operações</small></td><td><b>R$ 151,25 mi</b><small>7.607 operações</small></td></tr></tbody></table></div></div>
+      <div class="page"><div class="header"><h1>Resultados por Região</h1><p>Valores e operações agregados das UFs — Dezembro/2026 - Referência: Novembro/2026</p></div>
+      <section class="map-panel"><h2>Acredita no Primeiro Passo — Microcrédito Urbano</h2><div class="map-row">
+      <svg viewBox="0 0 300 290" role="img" aria-label="Acredita no Primeiro Passo — Microcrédito Urbano: valores e operações nas cinco regiões"><path d="M83.39,137.66L85.57,137.98L87.72,140.60L91.81,140.37L94.18,140.75L95.69,141.79L98.01,140.07L98.12,139.09L98.40,138.66L99.96,136.51L100.59,134.05L102.39,132.06L100.00,126.59L101.27,125.45L100.97,123.28L97.98,123.08L97.49,122.33L93.60,122.34L90.51,122.31L89.64,122.30L90.28,118.22L89.71,115.20L89.46,113.17L90.17,112.54L89.16,110.35L90.22,107.42L89.40,106.55L97.77,106.54L107.08,106.58L112.02,106.55L113.14,101.44L112.48,99.56L114.21,96.16L115.94,98.48L116.41,100.52L117.78,102.38L118.13,106.25L120.93,107.43L121.97,109.31L124.76,110.65L127.64,110.89L128.47,110.95L130.56,111.13L136.83,111.64L139.58,111.86L143.23,112.12L146.96,112.40L150.24,112.65L153.94,112.91L156.55,113.10L163.41,113.56L166.71,113.76L171.18,114.06L169.79,117.75L168.46,119.95L168.45,119.96L168.41,122.89L167.76,124.65L167.98,126.59L167.64,127.64L168.31,132.88L167.88,134.27L169.12,135.80L169.67,134.28L171.78,132.45L171.41,133.66L170.56,135.30L173.46,136.62L177.35,138.76L178.29,135.96L180.17,136.50L180.87,135.48L180.93,135.38L183.05,137.69L183.02,139.06L183.48,137.80L183.90,138.82L186.17,137.90L185.98,138.96L188.65,139.17L189.51,140.17L190.31,137.64L191.57,138.69L195.45,137.29L197.03,136.58L198.39,136.34L198.59,135.52L198.98,136.73L200.79,136.21L199.24,136.47L199.57,135.10L200.17,133.23L200.17,133.23L198.92,132.12L198.93,130.32L198.80,129.95L199.17,128.25L199.00,126.94L200.56,126.89L201.02,126.89L200.79,126.76L198.44,126.15L197.57,125.08L197.62,124.31L200.68,119.67L202.89,118.48L203.59,116.32L201.51,117.01L200.20,116.52L198.39,115.76L198.18,114.51L196.96,113.33L197.04,110.96L194.12,108.00L195.51,104.64L196.37,103.56L197.68,103.09L198.25,101.32L197.22,100.03L195.79,100.45L194.29,101.22L191.31,97.54L190.14,96.77L189.48,95.37L190.46,93.72L190.65,92.45L190.83,91.42L191.05,90.59L191.34,89.98L191.30,89.44L191.66,88.20L191.30,86.89L191.24,86.48L191.25,85.37L191.22,85.18L190.97,83.79L190.95,83.68L189.50,82.19L188.44,81.98L188.16,81.40L187.65,80.93L187.09,80.91L186.70,81.15L185.87,81.05L185.58,80.90L183.69,80.60L181.76,81.71L183.95,80.01L185.67,78.66L185.80,78.56L186.78,77.79L187.02,77.60L188.52,76.43L189.50,76.38L191.90,72.78L193.76,71.00L194.18,69.15L194.12,68.86L196.73,65.48L196.78,62.89L198.46,60.99L198.44,60.58L199.70,57.95L199.99,56.99L199.33,55.74L200.44,54.88L200.85,51.85L200.11,49.58L199.17,50.55L197.02,50.18L195.87,49.47L194.81,49.39L193.94,48.92L192.51,47.86L191.33,47.93L190.02,48.22L189.85,48.29L188.96,47.57L187.37,48.14L186.18,48.63L185.96,49.08L184.25,49.72L183.56,48.61L184.11,44.84L180.59,44.85L178.81,44.14L177.25,44.58L177.14,42.75L174.96,42.12L175.87,40.20L171.59,40.75L172.54,39.35L171.17,38.19L173.59,35.90L173.51,34.27L173.37,31.05L171.66,30.16L169.75,30.21L167.88,27.77L165.93,22.77L164.81,18.36L164.51,15.02L164.04,13.32L161.01,10.74L160.88,14.01L158.60,16.52L156.05,21.02L154.42,25.06L151.89,27.44L149.19,27.46L145.81,26.55L142.64,27.51L140.86,27.29L137.72,25.68L137.13,24.60L131.70,25.90L131.63,25.90L130.07,24.96L128.60,26.89L130.29,29.61L129.61,30.01L126.45,29.15L123.93,29.85L121.78,28.61L119.28,29.48L118.24,31.03L115.27,31.26L115.17,32.38L112.92,31.91L111.54,32.67L111.63,34.07L108.75,34.36L105.03,32.03L103.03,30.55L102.71,28.80L100.88,23.91L101.72,17.54L104.21,14.94L102.90,13.23L102.70,11.35L99.64,10.67L100.61,9.32L101.00,6.66L99.27,5.24L95.78,5.55L96.10,8.03L93.62,10.69L91.66,10.51L89.94,12.08L85.37,13.86L83.59,13.12L81.10,14.11L81.15,15.81L79.30,17.21L77.72,14.75L75.52,15.50L74.33,14.26L72.25,15.35L70.76,13.47L67.96,13.67L66.16,13.14L70.67,18.08L70.43,20.95L71.89,22.95L72.29,25.39L76.64,26.05L76.52,27.27L73.23,29.03L71.55,29.30L71.53,31.13L69.12,33.16L69.14,32.21L66.50,34.34L66.07,33.99L63.61,36.36L62.43,36.49L61.61,38.23L60.58,35.94L57.86,37.37L55.32,37.90L51.43,34.34L49.76,34.80L49.70,30.73L48.40,29.69L47.60,27.04L43.62,30.02L42.19,28.91L42.07,30.73L29.91,30.90L29.90,35.44L33.68,35.36L34.99,36.84L35.17,38.56L28.47,39.15L28.47,42.71L28.39,44.54L31.60,46.90L31.49,48.60L32.96,50.40L32.91,53.19L31.58,60.77L29.97,69.74L29.15,73.94L27.84,74.03L26.69,73.15L23.34,73.14L22.05,74.76L19.68,74.77L17.16,75.81L15.99,75.49L8.01,80.36L7.48,83.91L5.40,87.44L6.42,89.35L5.67,90.56L2.57,91.89L1.43,94.40L2.17,95.73L0.12,97.68L2.21,99.15L2.65,101.22L3.33,103.29L4.81,104.22L6.28,106.35L7.63,108.50L5.67,110.96L9.22,110.96L11.95,111.66L13.30,113.74L13.10,115.20L18.88,115.20L21.04,113.96L24.70,111.11L25.02,113.15L24.33,115.77L24.33,118.26L24.33,120.28L24.33,122.40L27.64,122.71L29.28,121.83L32.95,121.87L37.81,122.53L38.04,123.45L40.40,122.69L43.18,119.87L45.33,120.24L46.32,118.87L50.38,116.85L53.09,114.47L57.73,113.82L60.81,113.99L61.61,112.82L62.40,114.80L62.72,116.78L62.05,118.29L62.19,120.97L62.99,122.29L62.18,123.46L63.33,127.80L64.15,127.50L64.59,129.58L65.95,129.68L67.72,131.15L69.08,132.82L72.26,133.41L74.27,132.86L77.04,134.51L78.55,134.18L79.98,135.78L83.39,137.66Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Norte: R$ 64.653.325,55; 14.330 operações</title></path><path d="M187.02,77.60L186.78,77.79L185.80,78.56L185.67,78.66L183.95,80.01L181.76,81.71L183.69,80.60L185.58,80.90L185.87,81.05L186.70,81.15L187.09,80.91L187.65,80.93L188.16,81.40L188.44,81.98L189.50,82.19L190.95,83.68L190.97,83.79L191.22,85.18L191.25,85.37L191.24,86.48L191.30,86.89L191.66,88.20L191.30,89.44L191.34,89.98L191.05,90.59L190.83,91.42L190.65,92.45L190.46,93.72L189.48,95.37L190.14,96.77L191.31,97.54L194.29,101.22L195.79,100.45L197.22,100.03L198.25,101.32L197.68,103.09L196.37,103.56L195.51,104.64L194.12,108.00L197.04,110.96L196.96,113.33L198.18,114.51L198.39,115.76L200.20,116.52L201.51,117.01L203.59,116.32L202.89,118.48L200.68,119.67L197.62,124.31L197.57,125.08L198.44,126.15L200.79,126.76L201.02,126.89L200.56,126.89L199.00,126.94L199.17,128.25L198.80,129.95L198.93,130.32L198.92,132.12L200.17,133.23L200.17,133.23L199.57,135.10L199.24,136.47L200.79,136.21L199.45,137.26L199.49,139.08L201.11,138.93L200.10,140.15L199.90,141.90L200.07,144.07L199.97,144.35L201.17,145.67L202.27,146.56L201.45,148.82L201.42,148.88L201.32,150.30L201.33,150.30L201.80,152.31L203.47,152.07L204.36,151.30L206.60,150.00L210.66,147.36L213.04,146.03L213.87,145.82L215.67,146.04L217.56,146.44L217.31,146.79L216.86,148.05L218.07,149.15L219.38,149.87L219.38,149.87L219.69,149.69L221.94,148.69L224.12,149.51L225.95,150.77L226.69,151.08L226.95,151.30L228.40,152.02L228.49,152.10L230.05,152.43L231.77,151.93L231.82,151.92L232.13,152.19L234.32,154.15L234.98,154.75L234.99,154.76L235.14,155.80L235.22,156.55L236.57,156.76L238.92,155.86L239.76,156.00L240.16,156.45L241.06,156.94L241.56,156.68L243.10,156.99L243.88,157.73L245.41,158.40L245.39,160.45L244.68,160.90L244.01,161.63L242.54,163.29L242.59,163.42L241.91,164.81L241.86,164.87L241.68,164.79L240.63,166.68L240.86,167.64L240.45,168.16L241.06,168.82L241.32,169.12L242.32,170.03L243.07,170.89L243.19,170.89L243.27,172.04L243.20,172.66L243.21,172.67L245.44,174.09L247.19,175.23L248.46,172.78L250.15,171.56L251.01,170.53L250.62,168.81L251.15,164.83L251.94,160.89L252.37,159.07L252.77,156.72L252.19,153.98L252.03,151.81L251.75,147.71L251.87,147.01L252.08,145.57L252.35,143.08L252.23,142.91L252.20,142.87L252.08,141.96L252.23,141.64L252.35,139.61L252.58,138.34L253.46,137.79L254.98,136.89L257.01,136.16L257.18,135.94L258.98,133.90L259.97,132.54L260.86,131.32L261.46,130.31L262.71,127.73L263.94,125.58L264.53,124.49L265.29,123.56L266.15,122.09L267.46,120.56L268.76,119.74L270.10,119.06L270.75,118.78L271.43,117.68L271.73,117.10L273.37,115.57L273.87,114.77L274.29,114.16L274.64,113.68L275.11,113.12L276.78,111.51L277.02,111.19L277.40,110.58L278.02,110.06L278.36,109.66L278.68,109.12L279.06,108.47L279.70,107.38L279.86,107.01L280.06,106.45L280.17,105.77L280.45,105.19L281.08,103.44L281.31,102.42L281.46,101.92L281.80,101.12L282.04,100.51L281.94,99.68L281.92,99.48L281.89,98.55L282.00,97.55L282.22,96.39L282.20,95.36L281.93,94.00L281.82,93.81L281.74,93.44L281.53,92.63L281.34,91.93L281.29,91.59L281.05,90.74L281.03,89.91L280.57,88.64L280.56,88.46L280.12,87.72L280.10,87.41L279.93,86.27L279.69,85.66L279.33,84.55L279.16,83.61L278.96,82.92L278.45,81.95L278.05,81.14L276.36,80.02L275.11,79.76L274.26,79.63L273.33,79.57L272.88,79.76L271.38,79.94L270.67,79.78L268.45,79.78L267.44,79.00L265.40,78.82L264.81,78.35L264.58,77.99L262.51,76.64L260.86,75.07L260.32,74.75L258.14,72.74L257.59,72.05L256.31,70.73L254.97,69.81L253.39,68.75L252.49,68.15L251.53,67.73L250.81,67.15L249.27,66.12L248.04,65.37L246.81,64.78L245.21,63.84L242.12,63.45L241.52,63.38L240.55,63.69L236.87,64.09L235.28,64.23L234.46,64.12L232.92,63.82L231.97,63.06L231.65,63.05L228.80,62.58L226.89,62.66L225.78,62.10L223.09,60.89L220.48,60.06L219.88,61.10L218.18,61.31L217.86,60.73L217.71,60.61L215.43,62.96L214.93,63.13L214.09,63.07L214.73,62.66L215.33,61.74L215.74,61.61L215.62,60.96L214.75,60.90L214.68,60.92L214.41,61.01L213.05,63.35L212.43,64.99L212.05,65.12L211.74,65.09L211.23,64.89L211.31,64.03L211.32,63.40L212.00,61.89L213.42,60.05L212.67,58.64L211.36,59.73L211.12,59.62L211.84,57.81L212.03,56.80L211.57,55.90L209.85,54.85L209.59,54.75L209.14,54.43L207.39,53.91L206.47,54.70L206.58,52.80L205.38,53.85L204.40,52.38L203.17,51.79L203.12,51.75L203.07,51.71L202.70,51.93L201.64,50.78L200.85,51.85L200.44,54.88L199.33,55.74L199.99,56.99L199.70,57.95L198.44,60.58L198.46,60.99L196.78,62.89L196.73,65.48L194.12,68.86L194.18,69.15L193.76,71.00L191.90,72.78L189.50,76.38L188.52,76.43L187.02,77.60ZM212.53,62.83L211.78,63.47L211.41,64.66L212.55,64.50L212.53,62.83Z" fill="#003B70" stroke="white" stroke-width="0.8"><title>Nordeste: R$ 3.644.248.805,57; 448.389 operações</title></path><path d="M155.58,202.43L157.24,199.95L157.66,198.50L158.67,197.95L159.40,196.82L159.27,195.82L160.04,194.77L161.11,194.00L161.46,191.69L161.51,191.65L162.58,190.55L163.13,189.76L164.81,189.22L165.59,187.89L165.60,187.81L165.36,185.69L166.07,183.37L166.86,183.41L166.84,182.24L167.47,181.54L167.52,181.35L168.15,180.97L169.39,179.43L170.26,178.27L170.86,177.73L172.23,177.64L172.59,177.13L174.28,177.44L174.54,177.19L174.79,177.19L176.06,176.69L176.50,176.63L177.31,177.37L177.89,176.86L178.21,176.56L179.61,175.70L180.29,175.13L180.59,175.00L182.49,175.27L184.74,175.47L185.24,175.17L185.56,175.29L187.01,175.94L187.53,176.40L188.17,176.03L188.20,175.97L188.86,175.81L189.51,175.36L190.01,175.07L190.03,174.57L191.31,173.99L191.46,173.82L192.36,173.09L191.73,171.59L192.15,169.51L190.54,168.89L190.62,168.57L190.72,167.95L193.48,165.45L192.77,163.59L191.13,161.75L192.08,159.91L192.18,158.76L192.17,158.66L193.42,157.88L194.74,157.80L195.80,157.47L195.25,155.59L195.31,153.25L194.94,151.61L197.81,151.61L197.98,151.57L197.56,149.87L197.98,149.07L200.33,150.84L201.32,150.30L201.42,148.88L201.45,148.82L202.27,146.56L201.17,145.67L199.97,144.35L200.07,144.07L199.90,141.90L200.10,140.15L201.11,138.93L199.49,139.08L199.45,137.26L200.79,136.21L198.98,136.73L198.59,135.52L198.39,136.34L197.03,136.58L195.45,137.29L191.57,138.69L190.31,137.64L189.51,140.17L188.65,139.17L185.98,138.96L186.17,137.90L183.90,138.82L183.48,137.80L183.02,139.06L183.05,137.69L180.93,135.38L180.87,135.48L180.17,136.50L178.29,135.96L177.35,138.76L173.46,136.62L170.56,135.30L171.41,133.66L171.78,132.45L169.67,134.28L169.12,135.80L167.88,134.27L168.31,132.88L167.64,127.64L167.98,126.59L167.76,124.65L168.41,122.89L168.45,119.96L168.46,119.95L169.79,117.75L171.18,114.06L166.71,113.76L163.41,113.56L156.55,113.10L153.94,112.91L150.24,112.65L146.96,112.40L143.23,112.12L139.58,111.86L136.83,111.64L130.56,111.13L128.47,110.95L127.64,110.89L124.76,110.65L121.97,109.31L120.93,107.43L118.13,106.25L117.78,102.38L116.41,100.52L115.94,98.48L114.21,96.16L112.48,99.56L113.14,101.44L112.02,106.55L107.08,106.58L97.77,106.54L89.40,106.55L90.22,107.42L89.16,110.35L90.17,112.54L89.46,113.17L89.71,115.20L90.28,118.22L89.64,122.30L90.51,122.31L93.60,122.34L97.49,122.33L97.98,123.08L100.97,123.28L101.27,125.45L100.00,126.59L102.39,132.06L100.59,134.05L99.96,136.51L98.40,138.66L98.12,139.09L98.01,140.07L95.69,141.79L97.40,142.51L98.04,143.95L97.53,146.26L98.83,148.47L99.04,151.90L96.65,151.90L99.08,154.62L99.55,160.32L104.62,160.41L109.54,160.62L112.88,160.32L111.77,165.14L112.33,166.92L115.23,169.31L116.98,169.66L118.38,174.53L116.76,180.25L114.25,185.47L116.21,187.00L113.99,188.39L116.40,193.94L116.03,199.32L115.24,202.24L118.68,202.85L122.04,203.27L123.52,203.77L126.77,202.14L127.11,202.91L130.73,203.67L131.28,204.37L132.38,206.59L132.01,207.74L132.92,210.54L132.77,212.28L133.59,215.40L134.91,215.94L139.08,214.78L140.93,215.50L141.94,216.49L142.78,215.99L143.40,215.03L143.40,214.60L143.63,213.75L143.78,213.32L144.29,211.99L145.71,211.39L146.05,210.84L146.64,208.82L148.25,207.46L148.84,207.11L149.47,206.88L150.28,206.30L150.44,206.08L151.57,205.01L153.68,203.78L155.12,202.93L155.58,202.43ZM162.58,151.13L164.86,150.67L163.16,151.02L163.06,151.16L162.58,151.13Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Centro-Oeste: R$ 334.065; 128 operações</title></path><path d="M189.51,175.36L188.86,175.81L188.20,175.97L188.17,176.03L187.53,176.40L187.01,175.94L185.56,175.29L185.24,175.17L184.74,175.47L182.49,175.27L180.59,175.00L180.29,175.13L179.61,175.70L178.21,176.56L177.89,176.86L177.31,177.37L176.50,176.63L176.06,176.69L174.79,177.19L174.54,177.19L174.28,177.44L172.59,177.13L172.23,177.64L170.86,177.73L170.26,178.27L169.39,179.43L168.15,180.97L167.52,181.35L167.47,181.54L166.84,182.24L166.86,183.41L166.07,183.37L165.36,185.69L165.60,187.81L165.59,187.89L164.81,189.22L163.13,189.76L162.58,190.55L161.51,191.65L161.46,191.69L161.11,194.00L160.04,194.77L159.27,195.82L159.40,196.82L158.67,197.95L157.66,198.50L157.24,199.95L155.58,202.43L155.12,202.93L153.68,203.78L151.57,205.01L150.44,206.08L150.92,206.05L151.12,205.91L152.76,205.94L152.90,205.98L154.53,206.04L155.19,205.98L155.37,206.00L156.31,206.12L157.08,206.32L157.30,205.70L157.42,205.39L158.16,205.48L158.20,205.48L159.11,205.93L159.19,206.02L159.44,206.15L160.43,206.42L161.06,206.34L161.08,206.34L161.88,206.57L162.39,206.30L163.20,206.40L163.45,206.45L164.06,206.81L164.33,206.92L165.57,207.31L165.75,207.23L166.12,207.34L166.87,207.84L167.07,208.45L168.21,208.13L168.64,208.11L169.01,208.33L170.21,208.20L170.35,208.43L171.33,208.46L171.84,208.37L172.42,208.12L172.99,208.47L173.00,208.50L174.00,209.27L174.10,209.35L174.17,209.44L174.84,209.87L175.48,210.83L175.41,211.32L175.69,212.10L175.51,212.57L175.66,213.50L175.86,213.67L175.97,214.51L175.62,214.84L176.14,215.48L176.24,215.40L178.17,218.29L178.17,218.92L178.18,219.12L178.20,219.21L178.50,221.05L178.86,220.84L179.07,220.91L180.63,220.85L181.36,220.86L183.33,221.23L183.12,222.60L182.89,223.22L183.19,223.81L185.47,223.14L186.51,225.42L187.85,223.58L191.41,220.86L193.84,219.23L195.14,217.82L196.49,217.04L197.25,216.65L198.78,215.99L199.04,215.79L199.39,215.95L200.64,214.97L202.73,214.26L205.95,214.62L205.73,213.90L206.81,212.96L209.46,211.21L210.79,211.45L212.25,209.00L214.81,209.04L216.86,208.19L217.47,208.20L219.15,209.18L221.14,208.91L221.24,207.43L221.65,206.84L222.92,206.59L223.01,206.83L223.01,206.95L222.46,207.76L223.10,208.63L225.78,208.35L227.65,208.34L228.38,208.36L230.13,208.32L230.62,207.52L230.59,206.85L230.46,205.91L230.55,205.65L231.71,204.60L232.64,203.76L233.69,203.29L236.64,202.29L237.73,200.96L237.25,198.85L237.88,196.57L238.13,195.77L238.97,194.37L239.34,193.43L239.75,193.21L240.69,192.71L242.08,191.06L242.82,189.50L243.25,188.95L243.42,187.59L243.69,187.29L245.44,184.95L247.04,182.20L246.82,180.70L246.63,177.88L247.19,175.23L245.44,174.09L243.21,172.67L243.20,172.66L243.27,172.04L243.19,170.89L243.07,170.89L242.32,170.03L241.32,169.12L241.06,168.82L240.45,168.16L240.86,167.64L240.63,166.68L241.68,164.79L241.86,164.87L241.91,164.81L242.59,163.42L242.54,163.29L244.01,161.63L244.68,160.90L245.39,160.45L245.41,158.40L243.88,157.73L243.10,156.99L241.56,156.68L241.06,156.94L240.16,156.45L239.76,156.00L238.92,155.86L236.57,156.76L235.22,156.55L235.14,155.80L234.99,154.76L234.98,154.75L234.32,154.15L232.13,152.19L231.82,151.92L231.77,151.93L230.05,152.43L228.49,152.10L228.40,152.02L226.95,151.30L226.69,151.08L225.95,150.77L224.12,149.51L221.94,148.69L219.69,149.69L219.38,149.87L219.38,149.87L218.07,149.15L216.86,148.05L217.31,146.79L217.56,146.44L215.67,146.04L213.87,145.82L213.04,146.03L210.66,147.36L206.60,150.00L204.36,151.30L203.47,152.07L201.80,152.31L201.33,150.30L201.32,150.30L200.33,150.84L197.98,149.07L197.56,149.87L197.98,151.57L197.81,151.61L194.94,151.61L195.31,153.25L195.25,155.59L195.80,157.47L194.74,157.80L193.42,157.88L192.17,158.66L192.18,158.76L192.08,159.91L191.13,161.75L192.77,163.59L193.48,165.45L190.72,167.95L190.62,168.57L190.54,168.89L192.15,169.51L191.73,171.59L192.36,173.09L191.46,173.82L191.31,173.99L190.03,174.57L190.01,175.07L189.51,175.36ZM218.39,209.18L218.40,209.11L217.49,209.24L217.49,209.26L218.39,209.18Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Sudeste: R$ 477.272.776,11; 51.298 operações</title></path><path d="M179.07,220.91L178.86,220.84L178.50,221.05L178.20,219.21L178.18,219.12L178.17,218.92L178.17,218.29L176.24,215.40L176.14,215.48L175.62,214.84L175.97,214.51L175.86,213.67L175.66,213.50L175.51,212.57L175.69,212.10L175.41,211.32L175.48,210.83L174.84,209.87L174.17,209.44L174.10,209.35L174.00,209.27L173.00,208.50L172.99,208.47L172.42,208.12L171.84,208.37L171.33,208.46L170.35,208.43L170.21,208.20L169.01,208.33L168.64,208.11L168.21,208.13L167.07,208.45L166.87,207.84L166.12,207.34L165.75,207.23L165.57,207.31L164.33,206.92L164.06,206.81L163.45,206.45L163.20,206.40L162.39,206.30L161.88,206.57L161.08,206.34L161.06,206.34L160.43,206.42L159.44,206.15L159.19,206.02L159.11,205.93L158.20,205.48L158.16,205.48L157.42,205.39L157.30,205.70L157.08,206.32L156.31,206.12L155.37,206.00L155.19,205.98L154.53,206.04L152.90,205.98L152.76,205.94L151.12,205.91L150.92,206.05L150.44,206.08L150.28,206.30L149.47,206.88L148.84,207.11L148.25,207.46L146.64,208.82L146.05,210.84L145.71,211.39L144.29,211.99L143.78,213.32L143.63,213.75L143.40,214.60L143.40,215.03L142.78,215.99L141.94,216.49L142.12,218.70L141.87,219.08L141.71,220.25L141.65,220.75L141.61,221.00L140.71,223.48L140.59,224.72L139.54,226.45L140.79,227.99L141.87,227.21L142.96,226.95L144.06,227.42L145.08,228.17L145.13,228.75L145.30,229.77L145.91,230.71L146.36,231.67L146.51,231.89L146.60,232.21L146.24,233.49L146.24,233.59L146.01,234.27L145.94,234.73L146.06,235.81L146.32,236.48L146.34,236.83L146.36,237.19L145.92,237.63L145.17,238.81L143.60,239.50L143.20,239.78L142.43,240.37L141.96,240.82L140.58,241.06L139.45,241.53L138.79,241.66L137.50,242.63L136.81,243.29L136.43,243.74L134.80,244.32L134.35,244.56L134.10,245.04L133.64,245.42L131.25,246.54L131.82,247.80L130.44,248.25L127.27,251.46L125.36,252.86L123.98,255.02L120.71,257.62L120.04,259.00L118.12,260.49L120.93,261.25L121.57,260.02L124.86,260.65L127.51,263.03L129.43,264.86L129.52,266.99L132.63,265.20L135.02,268.22L136.54,268.44L138.95,269.54L140.73,271.10L144.38,273.27L145.98,274.31L146.33,275.31L146.56,276.37L149.93,278.34L151.43,277.13L153.92,274.65L153.93,278.19L152.41,280.19L150.31,279.32L149.94,280.83L147.82,282.64L147.44,285.76L148.16,286.16L152.81,282.84L155.36,278.13L157.70,274.76L156.79,272.08L158.30,270.70L158.33,270.01L159.76,268.46L161.73,267.23L162.37,265.48L163.69,262.65L163.24,260.83L163.43,259.59L163.64,259.48L165.15,261.07L165.20,262.02L168.33,260.63L168.89,261.02L167.86,262.81L167.37,265.10L164.31,267.37L163.89,269.69L162.52,269.94L160.86,271.92L158.29,273.04L157.84,274.63L159.62,273.02L164.26,270.03L166.74,267.77L170.39,262.81L170.99,261.40L171.19,260.90L171.57,259.90L171.94,259.03L172.26,258.37L172.34,258.19L172.67,257.56L173.28,256.50L173.36,256.37L174.21,255.19L174.87,254.34L175.36,253.72L176.28,252.69L177.29,251.68L177.91,251.16L178.65,250.58L181.02,249.23L182.11,247.26L182.63,245.61L182.73,244.40L182.97,244.11L183.05,243.68L184.53,240.84L183.41,240.54L182.92,239.88L182.86,239.17L183.04,239.12L183.54,238.40L182.98,238.64L182.96,238.04L182.68,237.31L182.58,236.97L182.73,236.35L182.44,235.95L182.29,235.57L182.41,234.58L182.51,234.34L182.92,233.66L183.10,231.61L182.91,230.23L183.24,229.34L183.76,228.34L184.62,227.42L184.97,226.75L186.51,225.42L185.47,223.14L183.19,223.81L182.89,223.22L183.12,222.60L183.33,221.23L181.36,220.86L180.63,220.85L179.07,220.91ZM148.10,232.43L148.10,232.43L148.10,232.43L148.10,232.43ZM146.49,225.73L146.70,225.69L146.69,225.70L146.49,225.73ZM148.48,210.53L148.48,210.53L148.49,210.53L148.48,210.53Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Sul: R$ 29.350; 8 operações</title></path><text x="105" y="80" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Norte</text><text x="227" y="97" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Nordeste</text><text x="140" y="153" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Centro-Oeste</text><text x="200" y="191" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Sudeste</text><text x="147" y="242" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Sul</text></svg>
+      <div class="map-data"><table><thead><tr><th>Região</th><th>Valor</th><th>Operações</th></tr></thead><tbody><tr><td><i style="background:#CAD8E8"></i>Norte</td><td>R$ 64,65 milhões</td><td>14.330</td></tr><tr><td><i style="background:#003B70"></i>Nordeste</td><td>R$ 3,64 bilhões</td><td>448.389</td></tr><tr><td><i style="background:#CAD8E8"></i>Centro-Oeste</td><td>R$ 334,06 mil</td><td>128</td></tr><tr><td><i style="background:#CAD8E8"></i>Sudeste</td><td>R$ 477,27 milhões</td><td>51.298</td></tr><tr><td><i style="background:#CAD8E8"></i>Sul</td><td>R$ 29,35 mil</td><td>8</td></tr></tbody>
+      <tfoot><tr><td>Total das UFs</td><td>R$ 4,19 bilhões</td><td>514.153</td></tr></tfoot></table>
+      </div></div></section><section class="map-panel"><h2>PRONAF B</h2><div class="map-row">
+      <svg viewBox="0 0 300 290" role="img" aria-label="PRONAF B: valores e operações nas cinco regiões"><path d="M83.39,137.66L85.57,137.98L87.72,140.60L91.81,140.37L94.18,140.75L95.69,141.79L98.01,140.07L98.12,139.09L98.40,138.66L99.96,136.51L100.59,134.05L102.39,132.06L100.00,126.59L101.27,125.45L100.97,123.28L97.98,123.08L97.49,122.33L93.60,122.34L90.51,122.31L89.64,122.30L90.28,118.22L89.71,115.20L89.46,113.17L90.17,112.54L89.16,110.35L90.22,107.42L89.40,106.55L97.77,106.54L107.08,106.58L112.02,106.55L113.14,101.44L112.48,99.56L114.21,96.16L115.94,98.48L116.41,100.52L117.78,102.38L118.13,106.25L120.93,107.43L121.97,109.31L124.76,110.65L127.64,110.89L128.47,110.95L130.56,111.13L136.83,111.64L139.58,111.86L143.23,112.12L146.96,112.40L150.24,112.65L153.94,112.91L156.55,113.10L163.41,113.56L166.71,113.76L171.18,114.06L169.79,117.75L168.46,119.95L168.45,119.96L168.41,122.89L167.76,124.65L167.98,126.59L167.64,127.64L168.31,132.88L167.88,134.27L169.12,135.80L169.67,134.28L171.78,132.45L171.41,133.66L170.56,135.30L173.46,136.62L177.35,138.76L178.29,135.96L180.17,136.50L180.87,135.48L180.93,135.38L183.05,137.69L183.02,139.06L183.48,137.80L183.90,138.82L186.17,137.90L185.98,138.96L188.65,139.17L189.51,140.17L190.31,137.64L191.57,138.69L195.45,137.29L197.03,136.58L198.39,136.34L198.59,135.52L198.98,136.73L200.79,136.21L199.24,136.47L199.57,135.10L200.17,133.23L200.17,133.23L198.92,132.12L198.93,130.32L198.80,129.95L199.17,128.25L199.00,126.94L200.56,126.89L201.02,126.89L200.79,126.76L198.44,126.15L197.57,125.08L197.62,124.31L200.68,119.67L202.89,118.48L203.59,116.32L201.51,117.01L200.20,116.52L198.39,115.76L198.18,114.51L196.96,113.33L197.04,110.96L194.12,108.00L195.51,104.64L196.37,103.56L197.68,103.09L198.25,101.32L197.22,100.03L195.79,100.45L194.29,101.22L191.31,97.54L190.14,96.77L189.48,95.37L190.46,93.72L190.65,92.45L190.83,91.42L191.05,90.59L191.34,89.98L191.30,89.44L191.66,88.20L191.30,86.89L191.24,86.48L191.25,85.37L191.22,85.18L190.97,83.79L190.95,83.68L189.50,82.19L188.44,81.98L188.16,81.40L187.65,80.93L187.09,80.91L186.70,81.15L185.87,81.05L185.58,80.90L183.69,80.60L181.76,81.71L183.95,80.01L185.67,78.66L185.80,78.56L186.78,77.79L187.02,77.60L188.52,76.43L189.50,76.38L191.90,72.78L193.76,71.00L194.18,69.15L194.12,68.86L196.73,65.48L196.78,62.89L198.46,60.99L198.44,60.58L199.70,57.95L199.99,56.99L199.33,55.74L200.44,54.88L200.85,51.85L200.11,49.58L199.17,50.55L197.02,50.18L195.87,49.47L194.81,49.39L193.94,48.92L192.51,47.86L191.33,47.93L190.02,48.22L189.85,48.29L188.96,47.57L187.37,48.14L186.18,48.63L185.96,49.08L184.25,49.72L183.56,48.61L184.11,44.84L180.59,44.85L178.81,44.14L177.25,44.58L177.14,42.75L174.96,42.12L175.87,40.20L171.59,40.75L172.54,39.35L171.17,38.19L173.59,35.90L173.51,34.27L173.37,31.05L171.66,30.16L169.75,30.21L167.88,27.77L165.93,22.77L164.81,18.36L164.51,15.02L164.04,13.32L161.01,10.74L160.88,14.01L158.60,16.52L156.05,21.02L154.42,25.06L151.89,27.44L149.19,27.46L145.81,26.55L142.64,27.51L140.86,27.29L137.72,25.68L137.13,24.60L131.70,25.90L131.63,25.90L130.07,24.96L128.60,26.89L130.29,29.61L129.61,30.01L126.45,29.15L123.93,29.85L121.78,28.61L119.28,29.48L118.24,31.03L115.27,31.26L115.17,32.38L112.92,31.91L111.54,32.67L111.63,34.07L108.75,34.36L105.03,32.03L103.03,30.55L102.71,28.80L100.88,23.91L101.72,17.54L104.21,14.94L102.90,13.23L102.70,11.35L99.64,10.67L100.61,9.32L101.00,6.66L99.27,5.24L95.78,5.55L96.10,8.03L93.62,10.69L91.66,10.51L89.94,12.08L85.37,13.86L83.59,13.12L81.10,14.11L81.15,15.81L79.30,17.21L77.72,14.75L75.52,15.50L74.33,14.26L72.25,15.35L70.76,13.47L67.96,13.67L66.16,13.14L70.67,18.08L70.43,20.95L71.89,22.95L72.29,25.39L76.64,26.05L76.52,27.27L73.23,29.03L71.55,29.30L71.53,31.13L69.12,33.16L69.14,32.21L66.50,34.34L66.07,33.99L63.61,36.36L62.43,36.49L61.61,38.23L60.58,35.94L57.86,37.37L55.32,37.90L51.43,34.34L49.76,34.80L49.70,30.73L48.40,29.69L47.60,27.04L43.62,30.02L42.19,28.91L42.07,30.73L29.91,30.90L29.90,35.44L33.68,35.36L34.99,36.84L35.17,38.56L28.47,39.15L28.47,42.71L28.39,44.54L31.60,46.90L31.49,48.60L32.96,50.40L32.91,53.19L31.58,60.77L29.97,69.74L29.15,73.94L27.84,74.03L26.69,73.15L23.34,73.14L22.05,74.76L19.68,74.77L17.16,75.81L15.99,75.49L8.01,80.36L7.48,83.91L5.40,87.44L6.42,89.35L5.67,90.56L2.57,91.89L1.43,94.40L2.17,95.73L0.12,97.68L2.21,99.15L2.65,101.22L3.33,103.29L4.81,104.22L6.28,106.35L7.63,108.50L5.67,110.96L9.22,110.96L11.95,111.66L13.30,113.74L13.10,115.20L18.88,115.20L21.04,113.96L24.70,111.11L25.02,113.15L24.33,115.77L24.33,118.26L24.33,120.28L24.33,122.40L27.64,122.71L29.28,121.83L32.95,121.87L37.81,122.53L38.04,123.45L40.40,122.69L43.18,119.87L45.33,120.24L46.32,118.87L50.38,116.85L53.09,114.47L57.73,113.82L60.81,113.99L61.61,112.82L62.40,114.80L62.72,116.78L62.05,118.29L62.19,120.97L62.99,122.29L62.18,123.46L63.33,127.80L64.15,127.50L64.59,129.58L65.95,129.68L67.72,131.15L69.08,132.82L72.26,133.41L74.27,132.86L77.04,134.51L78.55,134.18L79.98,135.78L83.39,137.66Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Norte: R$ 673.919.803,05; 58.182 operações</title></path><path d="M187.02,77.60L186.78,77.79L185.80,78.56L185.67,78.66L183.95,80.01L181.76,81.71L183.69,80.60L185.58,80.90L185.87,81.05L186.70,81.15L187.09,80.91L187.65,80.93L188.16,81.40L188.44,81.98L189.50,82.19L190.95,83.68L190.97,83.79L191.22,85.18L191.25,85.37L191.24,86.48L191.30,86.89L191.66,88.20L191.30,89.44L191.34,89.98L191.05,90.59L190.83,91.42L190.65,92.45L190.46,93.72L189.48,95.37L190.14,96.77L191.31,97.54L194.29,101.22L195.79,100.45L197.22,100.03L198.25,101.32L197.68,103.09L196.37,103.56L195.51,104.64L194.12,108.00L197.04,110.96L196.96,113.33L198.18,114.51L198.39,115.76L200.20,116.52L201.51,117.01L203.59,116.32L202.89,118.48L200.68,119.67L197.62,124.31L197.57,125.08L198.44,126.15L200.79,126.76L201.02,126.89L200.56,126.89L199.00,126.94L199.17,128.25L198.80,129.95L198.93,130.32L198.92,132.12L200.17,133.23L200.17,133.23L199.57,135.10L199.24,136.47L200.79,136.21L199.45,137.26L199.49,139.08L201.11,138.93L200.10,140.15L199.90,141.90L200.07,144.07L199.97,144.35L201.17,145.67L202.27,146.56L201.45,148.82L201.42,148.88L201.32,150.30L201.33,150.30L201.80,152.31L203.47,152.07L204.36,151.30L206.60,150.00L210.66,147.36L213.04,146.03L213.87,145.82L215.67,146.04L217.56,146.44L217.31,146.79L216.86,148.05L218.07,149.15L219.38,149.87L219.38,149.87L219.69,149.69L221.94,148.69L224.12,149.51L225.95,150.77L226.69,151.08L226.95,151.30L228.40,152.02L228.49,152.10L230.05,152.43L231.77,151.93L231.82,151.92L232.13,152.19L234.32,154.15L234.98,154.75L234.99,154.76L235.14,155.80L235.22,156.55L236.57,156.76L238.92,155.86L239.76,156.00L240.16,156.45L241.06,156.94L241.56,156.68L243.10,156.99L243.88,157.73L245.41,158.40L245.39,160.45L244.68,160.90L244.01,161.63L242.54,163.29L242.59,163.42L241.91,164.81L241.86,164.87L241.68,164.79L240.63,166.68L240.86,167.64L240.45,168.16L241.06,168.82L241.32,169.12L242.32,170.03L243.07,170.89L243.19,170.89L243.27,172.04L243.20,172.66L243.21,172.67L245.44,174.09L247.19,175.23L248.46,172.78L250.15,171.56L251.01,170.53L250.62,168.81L251.15,164.83L251.94,160.89L252.37,159.07L252.77,156.72L252.19,153.98L252.03,151.81L251.75,147.71L251.87,147.01L252.08,145.57L252.35,143.08L252.23,142.91L252.20,142.87L252.08,141.96L252.23,141.64L252.35,139.61L252.58,138.34L253.46,137.79L254.98,136.89L257.01,136.16L257.18,135.94L258.98,133.90L259.97,132.54L260.86,131.32L261.46,130.31L262.71,127.73L263.94,125.58L264.53,124.49L265.29,123.56L266.15,122.09L267.46,120.56L268.76,119.74L270.10,119.06L270.75,118.78L271.43,117.68L271.73,117.10L273.37,115.57L273.87,114.77L274.29,114.16L274.64,113.68L275.11,113.12L276.78,111.51L277.02,111.19L277.40,110.58L278.02,110.06L278.36,109.66L278.68,109.12L279.06,108.47L279.70,107.38L279.86,107.01L280.06,106.45L280.17,105.77L280.45,105.19L281.08,103.44L281.31,102.42L281.46,101.92L281.80,101.12L282.04,100.51L281.94,99.68L281.92,99.48L281.89,98.55L282.00,97.55L282.22,96.39L282.20,95.36L281.93,94.00L281.82,93.81L281.74,93.44L281.53,92.63L281.34,91.93L281.29,91.59L281.05,90.74L281.03,89.91L280.57,88.64L280.56,88.46L280.12,87.72L280.10,87.41L279.93,86.27L279.69,85.66L279.33,84.55L279.16,83.61L278.96,82.92L278.45,81.95L278.05,81.14L276.36,80.02L275.11,79.76L274.26,79.63L273.33,79.57L272.88,79.76L271.38,79.94L270.67,79.78L268.45,79.78L267.44,79.00L265.40,78.82L264.81,78.35L264.58,77.99L262.51,76.64L260.86,75.07L260.32,74.75L258.14,72.74L257.59,72.05L256.31,70.73L254.97,69.81L253.39,68.75L252.49,68.15L251.53,67.73L250.81,67.15L249.27,66.12L248.04,65.37L246.81,64.78L245.21,63.84L242.12,63.45L241.52,63.38L240.55,63.69L236.87,64.09L235.28,64.23L234.46,64.12L232.92,63.82L231.97,63.06L231.65,63.05L228.80,62.58L226.89,62.66L225.78,62.10L223.09,60.89L220.48,60.06L219.88,61.10L218.18,61.31L217.86,60.73L217.71,60.61L215.43,62.96L214.93,63.13L214.09,63.07L214.73,62.66L215.33,61.74L215.74,61.61L215.62,60.96L214.75,60.90L214.68,60.92L214.41,61.01L213.05,63.35L212.43,64.99L212.05,65.12L211.74,65.09L211.23,64.89L211.31,64.03L211.32,63.40L212.00,61.89L213.42,60.05L212.67,58.64L211.36,59.73L211.12,59.62L211.84,57.81L212.03,56.80L211.57,55.90L209.85,54.85L209.59,54.75L209.14,54.43L207.39,53.91L206.47,54.70L206.58,52.80L205.38,53.85L204.40,52.38L203.17,51.79L203.12,51.75L203.07,51.71L202.70,51.93L201.64,50.78L200.85,51.85L200.44,54.88L199.33,55.74L199.99,56.99L199.70,57.95L198.44,60.58L198.46,60.99L196.78,62.89L196.73,65.48L194.12,68.86L194.18,69.15L193.76,71.00L191.90,72.78L189.50,76.38L188.52,76.43L187.02,77.60ZM212.53,62.83L211.78,63.47L211.41,64.66L212.55,64.50L212.53,62.83Z" fill="#003B70" stroke="white" stroke-width="0.8"><title>Nordeste: R$ 8.807.269.476,02; 1.192.826 operações</title></path><path d="M155.58,202.43L157.24,199.95L157.66,198.50L158.67,197.95L159.40,196.82L159.27,195.82L160.04,194.77L161.11,194.00L161.46,191.69L161.51,191.65L162.58,190.55L163.13,189.76L164.81,189.22L165.59,187.89L165.60,187.81L165.36,185.69L166.07,183.37L166.86,183.41L166.84,182.24L167.47,181.54L167.52,181.35L168.15,180.97L169.39,179.43L170.26,178.27L170.86,177.73L172.23,177.64L172.59,177.13L174.28,177.44L174.54,177.19L174.79,177.19L176.06,176.69L176.50,176.63L177.31,177.37L177.89,176.86L178.21,176.56L179.61,175.70L180.29,175.13L180.59,175.00L182.49,175.27L184.74,175.47L185.24,175.17L185.56,175.29L187.01,175.94L187.53,176.40L188.17,176.03L188.20,175.97L188.86,175.81L189.51,175.36L190.01,175.07L190.03,174.57L191.31,173.99L191.46,173.82L192.36,173.09L191.73,171.59L192.15,169.51L190.54,168.89L190.62,168.57L190.72,167.95L193.48,165.45L192.77,163.59L191.13,161.75L192.08,159.91L192.18,158.76L192.17,158.66L193.42,157.88L194.74,157.80L195.80,157.47L195.25,155.59L195.31,153.25L194.94,151.61L197.81,151.61L197.98,151.57L197.56,149.87L197.98,149.07L200.33,150.84L201.32,150.30L201.42,148.88L201.45,148.82L202.27,146.56L201.17,145.67L199.97,144.35L200.07,144.07L199.90,141.90L200.10,140.15L201.11,138.93L199.49,139.08L199.45,137.26L200.79,136.21L198.98,136.73L198.59,135.52L198.39,136.34L197.03,136.58L195.45,137.29L191.57,138.69L190.31,137.64L189.51,140.17L188.65,139.17L185.98,138.96L186.17,137.90L183.90,138.82L183.48,137.80L183.02,139.06L183.05,137.69L180.93,135.38L180.87,135.48L180.17,136.50L178.29,135.96L177.35,138.76L173.46,136.62L170.56,135.30L171.41,133.66L171.78,132.45L169.67,134.28L169.12,135.80L167.88,134.27L168.31,132.88L167.64,127.64L167.98,126.59L167.76,124.65L168.41,122.89L168.45,119.96L168.46,119.95L169.79,117.75L171.18,114.06L166.71,113.76L163.41,113.56L156.55,113.10L153.94,112.91L150.24,112.65L146.96,112.40L143.23,112.12L139.58,111.86L136.83,111.64L130.56,111.13L128.47,110.95L127.64,110.89L124.76,110.65L121.97,109.31L120.93,107.43L118.13,106.25L117.78,102.38L116.41,100.52L115.94,98.48L114.21,96.16L112.48,99.56L113.14,101.44L112.02,106.55L107.08,106.58L97.77,106.54L89.40,106.55L90.22,107.42L89.16,110.35L90.17,112.54L89.46,113.17L89.71,115.20L90.28,118.22L89.64,122.30L90.51,122.31L93.60,122.34L97.49,122.33L97.98,123.08L100.97,123.28L101.27,125.45L100.00,126.59L102.39,132.06L100.59,134.05L99.96,136.51L98.40,138.66L98.12,139.09L98.01,140.07L95.69,141.79L97.40,142.51L98.04,143.95L97.53,146.26L98.83,148.47L99.04,151.90L96.65,151.90L99.08,154.62L99.55,160.32L104.62,160.41L109.54,160.62L112.88,160.32L111.77,165.14L112.33,166.92L115.23,169.31L116.98,169.66L118.38,174.53L116.76,180.25L114.25,185.47L116.21,187.00L113.99,188.39L116.40,193.94L116.03,199.32L115.24,202.24L118.68,202.85L122.04,203.27L123.52,203.77L126.77,202.14L127.11,202.91L130.73,203.67L131.28,204.37L132.38,206.59L132.01,207.74L132.92,210.54L132.77,212.28L133.59,215.40L134.91,215.94L139.08,214.78L140.93,215.50L141.94,216.49L142.78,215.99L143.40,215.03L143.40,214.60L143.63,213.75L143.78,213.32L144.29,211.99L145.71,211.39L146.05,210.84L146.64,208.82L148.25,207.46L148.84,207.11L149.47,206.88L150.28,206.30L150.44,206.08L151.57,205.01L153.68,203.78L155.12,202.93L155.58,202.43ZM162.58,151.13L164.86,150.67L163.16,151.02L163.06,151.16L162.58,151.13Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Centro-Oeste: R$ 83.635.209,72; 6.047 operações</title></path><path d="M189.51,175.36L188.86,175.81L188.20,175.97L188.17,176.03L187.53,176.40L187.01,175.94L185.56,175.29L185.24,175.17L184.74,175.47L182.49,175.27L180.59,175.00L180.29,175.13L179.61,175.70L178.21,176.56L177.89,176.86L177.31,177.37L176.50,176.63L176.06,176.69L174.79,177.19L174.54,177.19L174.28,177.44L172.59,177.13L172.23,177.64L170.86,177.73L170.26,178.27L169.39,179.43L168.15,180.97L167.52,181.35L167.47,181.54L166.84,182.24L166.86,183.41L166.07,183.37L165.36,185.69L165.60,187.81L165.59,187.89L164.81,189.22L163.13,189.76L162.58,190.55L161.51,191.65L161.46,191.69L161.11,194.00L160.04,194.77L159.27,195.82L159.40,196.82L158.67,197.95L157.66,198.50L157.24,199.95L155.58,202.43L155.12,202.93L153.68,203.78L151.57,205.01L150.44,206.08L150.92,206.05L151.12,205.91L152.76,205.94L152.90,205.98L154.53,206.04L155.19,205.98L155.37,206.00L156.31,206.12L157.08,206.32L157.30,205.70L157.42,205.39L158.16,205.48L158.20,205.48L159.11,205.93L159.19,206.02L159.44,206.15L160.43,206.42L161.06,206.34L161.08,206.34L161.88,206.57L162.39,206.30L163.20,206.40L163.45,206.45L164.06,206.81L164.33,206.92L165.57,207.31L165.75,207.23L166.12,207.34L166.87,207.84L167.07,208.45L168.21,208.13L168.64,208.11L169.01,208.33L170.21,208.20L170.35,208.43L171.33,208.46L171.84,208.37L172.42,208.12L172.99,208.47L173.00,208.50L174.00,209.27L174.10,209.35L174.17,209.44L174.84,209.87L175.48,210.83L175.41,211.32L175.69,212.10L175.51,212.57L175.66,213.50L175.86,213.67L175.97,214.51L175.62,214.84L176.14,215.48L176.24,215.40L178.17,218.29L178.17,218.92L178.18,219.12L178.20,219.21L178.50,221.05L178.86,220.84L179.07,220.91L180.63,220.85L181.36,220.86L183.33,221.23L183.12,222.60L182.89,223.22L183.19,223.81L185.47,223.14L186.51,225.42L187.85,223.58L191.41,220.86L193.84,219.23L195.14,217.82L196.49,217.04L197.25,216.65L198.78,215.99L199.04,215.79L199.39,215.95L200.64,214.97L202.73,214.26L205.95,214.62L205.73,213.90L206.81,212.96L209.46,211.21L210.79,211.45L212.25,209.00L214.81,209.04L216.86,208.19L217.47,208.20L219.15,209.18L221.14,208.91L221.24,207.43L221.65,206.84L222.92,206.59L223.01,206.83L223.01,206.95L222.46,207.76L223.10,208.63L225.78,208.35L227.65,208.34L228.38,208.36L230.13,208.32L230.62,207.52L230.59,206.85L230.46,205.91L230.55,205.65L231.71,204.60L232.64,203.76L233.69,203.29L236.64,202.29L237.73,200.96L237.25,198.85L237.88,196.57L238.13,195.77L238.97,194.37L239.34,193.43L239.75,193.21L240.69,192.71L242.08,191.06L242.82,189.50L243.25,188.95L243.42,187.59L243.69,187.29L245.44,184.95L247.04,182.20L246.82,180.70L246.63,177.88L247.19,175.23L245.44,174.09L243.21,172.67L243.20,172.66L243.27,172.04L243.19,170.89L243.07,170.89L242.32,170.03L241.32,169.12L241.06,168.82L240.45,168.16L240.86,167.64L240.63,166.68L241.68,164.79L241.86,164.87L241.91,164.81L242.59,163.42L242.54,163.29L244.01,161.63L244.68,160.90L245.39,160.45L245.41,158.40L243.88,157.73L243.10,156.99L241.56,156.68L241.06,156.94L240.16,156.45L239.76,156.00L238.92,155.86L236.57,156.76L235.22,156.55L235.14,155.80L234.99,154.76L234.98,154.75L234.32,154.15L232.13,152.19L231.82,151.92L231.77,151.93L230.05,152.43L228.49,152.10L228.40,152.02L226.95,151.30L226.69,151.08L225.95,150.77L224.12,149.51L221.94,148.69L219.69,149.69L219.38,149.87L219.38,149.87L218.07,149.15L216.86,148.05L217.31,146.79L217.56,146.44L215.67,146.04L213.87,145.82L213.04,146.03L210.66,147.36L206.60,150.00L204.36,151.30L203.47,152.07L201.80,152.31L201.33,150.30L201.32,150.30L200.33,150.84L197.98,149.07L197.56,149.87L197.98,151.57L197.81,151.61L194.94,151.61L195.31,153.25L195.25,155.59L195.80,157.47L194.74,157.80L193.42,157.88L192.17,158.66L192.18,158.76L192.08,159.91L191.13,161.75L192.77,163.59L193.48,165.45L190.72,167.95L190.62,168.57L190.54,168.89L192.15,169.51L191.73,171.59L192.36,173.09L191.46,173.82L191.31,173.99L190.03,174.57L190.01,175.07L189.51,175.36ZM218.39,209.18L218.40,209.11L217.49,209.24L217.49,209.26L218.39,209.18Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Sudeste (sem RJ): R$ 898.940.787,11; 121.699 operações</title></path><path d="M179.07,220.91L178.86,220.84L178.50,221.05L178.20,219.21L178.18,219.12L178.17,218.92L178.17,218.29L176.24,215.40L176.14,215.48L175.62,214.84L175.97,214.51L175.86,213.67L175.66,213.50L175.51,212.57L175.69,212.10L175.41,211.32L175.48,210.83L174.84,209.87L174.17,209.44L174.10,209.35L174.00,209.27L173.00,208.50L172.99,208.47L172.42,208.12L171.84,208.37L171.33,208.46L170.35,208.43L170.21,208.20L169.01,208.33L168.64,208.11L168.21,208.13L167.07,208.45L166.87,207.84L166.12,207.34L165.75,207.23L165.57,207.31L164.33,206.92L164.06,206.81L163.45,206.45L163.20,206.40L162.39,206.30L161.88,206.57L161.08,206.34L161.06,206.34L160.43,206.42L159.44,206.15L159.19,206.02L159.11,205.93L158.20,205.48L158.16,205.48L157.42,205.39L157.30,205.70L157.08,206.32L156.31,206.12L155.37,206.00L155.19,205.98L154.53,206.04L152.90,205.98L152.76,205.94L151.12,205.91L150.92,206.05L150.44,206.08L150.28,206.30L149.47,206.88L148.84,207.11L148.25,207.46L146.64,208.82L146.05,210.84L145.71,211.39L144.29,211.99L143.78,213.32L143.63,213.75L143.40,214.60L143.40,215.03L142.78,215.99L141.94,216.49L142.12,218.70L141.87,219.08L141.71,220.25L141.65,220.75L141.61,221.00L140.71,223.48L140.59,224.72L139.54,226.45L140.79,227.99L141.87,227.21L142.96,226.95L144.06,227.42L145.08,228.17L145.13,228.75L145.30,229.77L145.91,230.71L146.36,231.67L146.51,231.89L146.60,232.21L146.24,233.49L146.24,233.59L146.01,234.27L145.94,234.73L146.06,235.81L146.32,236.48L146.34,236.83L146.36,237.19L145.92,237.63L145.17,238.81L143.60,239.50L143.20,239.78L142.43,240.37L141.96,240.82L140.58,241.06L139.45,241.53L138.79,241.66L137.50,242.63L136.81,243.29L136.43,243.74L134.80,244.32L134.35,244.56L134.10,245.04L133.64,245.42L131.25,246.54L131.82,247.80L130.44,248.25L127.27,251.46L125.36,252.86L123.98,255.02L120.71,257.62L120.04,259.00L118.12,260.49L120.93,261.25L121.57,260.02L124.86,260.65L127.51,263.03L129.43,264.86L129.52,266.99L132.63,265.20L135.02,268.22L136.54,268.44L138.95,269.54L140.73,271.10L144.38,273.27L145.98,274.31L146.33,275.31L146.56,276.37L149.93,278.34L151.43,277.13L153.92,274.65L153.93,278.19L152.41,280.19L150.31,279.32L149.94,280.83L147.82,282.64L147.44,285.76L148.16,286.16L152.81,282.84L155.36,278.13L157.70,274.76L156.79,272.08L158.30,270.70L158.33,270.01L159.76,268.46L161.73,267.23L162.37,265.48L163.69,262.65L163.24,260.83L163.43,259.59L163.64,259.48L165.15,261.07L165.20,262.02L168.33,260.63L168.89,261.02L167.86,262.81L167.37,265.10L164.31,267.37L163.89,269.69L162.52,269.94L160.86,271.92L158.29,273.04L157.84,274.63L159.62,273.02L164.26,270.03L166.74,267.77L170.39,262.81L170.99,261.40L171.19,260.90L171.57,259.90L171.94,259.03L172.26,258.37L172.34,258.19L172.67,257.56L173.28,256.50L173.36,256.37L174.21,255.19L174.87,254.34L175.36,253.72L176.28,252.69L177.29,251.68L177.91,251.16L178.65,250.58L181.02,249.23L182.11,247.26L182.63,245.61L182.73,244.40L182.97,244.11L183.05,243.68L184.53,240.84L183.41,240.54L182.92,239.88L182.86,239.17L183.04,239.12L183.54,238.40L182.98,238.64L182.96,238.04L182.68,237.31L182.58,236.97L182.73,236.35L182.44,235.95L182.29,235.57L182.41,234.58L182.51,234.34L182.92,233.66L183.10,231.61L182.91,230.23L183.24,229.34L183.76,228.34L184.62,227.42L184.97,226.75L186.51,225.42L185.47,223.14L183.19,223.81L182.89,223.22L183.12,222.60L183.33,221.23L181.36,220.86L180.63,220.85L179.07,220.91ZM148.10,232.43L148.10,232.43L148.10,232.43L148.10,232.43ZM146.49,225.73L146.70,225.69L146.69,225.70L146.49,225.73ZM148.48,210.53L148.48,210.53L148.49,210.53L148.48,210.53Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Sul: R$ 1.630.977,9; 103 operações</title></path><text x="105" y="80" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Norte</text><text x="227" y="97" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Nordeste</text><text x="140" y="153" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Centro-Oeste</text><text x="200" y="191" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Sudeste</text><text x="147" y="242" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Sul</text></svg>
+      <div class="map-data"><table><thead><tr><th>Região</th><th>Valor</th><th>Operações</th></tr></thead><tbody><tr><td><i style="background:#CAD8E8"></i>Norte</td><td>R$ 673,92 milhões</td><td>58.182</td></tr><tr><td><i style="background:#003B70"></i>Nordeste</td><td>R$ 8,81 bilhões</td><td>1.192.826</td></tr><tr><td><i style="background:#CAD8E8"></i>Centro-Oeste</td><td>R$ 83,64 milhões</td><td>6.047</td></tr><tr><td><i style="background:#CAD8E8"></i>Sudeste (sem RJ)</td><td>R$ 898,94 milhões</td><td>121.699</td></tr><tr><td><i style="background:#CAD8E8"></i>Sul</td><td>R$ 1,63 milhões</td><td>103</td></tr></tbody>
+      <tfoot><tr><td>Total parcial</td><td>R$ 10,47 bilhões</td><td>1.378.857</td></tr></tfoot></table>
+      </div></div></section><section class="map-panel"><h2>Procred 360</h2><div class="map-row">
+      <svg viewBox="0 0 300 290" role="img" aria-label="Procred 360: valores e operações nas cinco regiões"><path d="M83.39,137.66L85.57,137.98L87.72,140.60L91.81,140.37L94.18,140.75L95.69,141.79L98.01,140.07L98.12,139.09L98.40,138.66L99.96,136.51L100.59,134.05L102.39,132.06L100.00,126.59L101.27,125.45L100.97,123.28L97.98,123.08L97.49,122.33L93.60,122.34L90.51,122.31L89.64,122.30L90.28,118.22L89.71,115.20L89.46,113.17L90.17,112.54L89.16,110.35L90.22,107.42L89.40,106.55L97.77,106.54L107.08,106.58L112.02,106.55L113.14,101.44L112.48,99.56L114.21,96.16L115.94,98.48L116.41,100.52L117.78,102.38L118.13,106.25L120.93,107.43L121.97,109.31L124.76,110.65L127.64,110.89L128.47,110.95L130.56,111.13L136.83,111.64L139.58,111.86L143.23,112.12L146.96,112.40L150.24,112.65L153.94,112.91L156.55,113.10L163.41,113.56L166.71,113.76L171.18,114.06L169.79,117.75L168.46,119.95L168.45,119.96L168.41,122.89L167.76,124.65L167.98,126.59L167.64,127.64L168.31,132.88L167.88,134.27L169.12,135.80L169.67,134.28L171.78,132.45L171.41,133.66L170.56,135.30L173.46,136.62L177.35,138.76L178.29,135.96L180.17,136.50L180.87,135.48L180.93,135.38L183.05,137.69L183.02,139.06L183.48,137.80L183.90,138.82L186.17,137.90L185.98,138.96L188.65,139.17L189.51,140.17L190.31,137.64L191.57,138.69L195.45,137.29L197.03,136.58L198.39,136.34L198.59,135.52L198.98,136.73L200.79,136.21L199.24,136.47L199.57,135.10L200.17,133.23L200.17,133.23L198.92,132.12L198.93,130.32L198.80,129.95L199.17,128.25L199.00,126.94L200.56,126.89L201.02,126.89L200.79,126.76L198.44,126.15L197.57,125.08L197.62,124.31L200.68,119.67L202.89,118.48L203.59,116.32L201.51,117.01L200.20,116.52L198.39,115.76L198.18,114.51L196.96,113.33L197.04,110.96L194.12,108.00L195.51,104.64L196.37,103.56L197.68,103.09L198.25,101.32L197.22,100.03L195.79,100.45L194.29,101.22L191.31,97.54L190.14,96.77L189.48,95.37L190.46,93.72L190.65,92.45L190.83,91.42L191.05,90.59L191.34,89.98L191.30,89.44L191.66,88.20L191.30,86.89L191.24,86.48L191.25,85.37L191.22,85.18L190.97,83.79L190.95,83.68L189.50,82.19L188.44,81.98L188.16,81.40L187.65,80.93L187.09,80.91L186.70,81.15L185.87,81.05L185.58,80.90L183.69,80.60L181.76,81.71L183.95,80.01L185.67,78.66L185.80,78.56L186.78,77.79L187.02,77.60L188.52,76.43L189.50,76.38L191.90,72.78L193.76,71.00L194.18,69.15L194.12,68.86L196.73,65.48L196.78,62.89L198.46,60.99L198.44,60.58L199.70,57.95L199.99,56.99L199.33,55.74L200.44,54.88L200.85,51.85L200.11,49.58L199.17,50.55L197.02,50.18L195.87,49.47L194.81,49.39L193.94,48.92L192.51,47.86L191.33,47.93L190.02,48.22L189.85,48.29L188.96,47.57L187.37,48.14L186.18,48.63L185.96,49.08L184.25,49.72L183.56,48.61L184.11,44.84L180.59,44.85L178.81,44.14L177.25,44.58L177.14,42.75L174.96,42.12L175.87,40.20L171.59,40.75L172.54,39.35L171.17,38.19L173.59,35.90L173.51,34.27L173.37,31.05L171.66,30.16L169.75,30.21L167.88,27.77L165.93,22.77L164.81,18.36L164.51,15.02L164.04,13.32L161.01,10.74L160.88,14.01L158.60,16.52L156.05,21.02L154.42,25.06L151.89,27.44L149.19,27.46L145.81,26.55L142.64,27.51L140.86,27.29L137.72,25.68L137.13,24.60L131.70,25.90L131.63,25.90L130.07,24.96L128.60,26.89L130.29,29.61L129.61,30.01L126.45,29.15L123.93,29.85L121.78,28.61L119.28,29.48L118.24,31.03L115.27,31.26L115.17,32.38L112.92,31.91L111.54,32.67L111.63,34.07L108.75,34.36L105.03,32.03L103.03,30.55L102.71,28.80L100.88,23.91L101.72,17.54L104.21,14.94L102.90,13.23L102.70,11.35L99.64,10.67L100.61,9.32L101.00,6.66L99.27,5.24L95.78,5.55L96.10,8.03L93.62,10.69L91.66,10.51L89.94,12.08L85.37,13.86L83.59,13.12L81.10,14.11L81.15,15.81L79.30,17.21L77.72,14.75L75.52,15.50L74.33,14.26L72.25,15.35L70.76,13.47L67.96,13.67L66.16,13.14L70.67,18.08L70.43,20.95L71.89,22.95L72.29,25.39L76.64,26.05L76.52,27.27L73.23,29.03L71.55,29.30L71.53,31.13L69.12,33.16L69.14,32.21L66.50,34.34L66.07,33.99L63.61,36.36L62.43,36.49L61.61,38.23L60.58,35.94L57.86,37.37L55.32,37.90L51.43,34.34L49.76,34.80L49.70,30.73L48.40,29.69L47.60,27.04L43.62,30.02L42.19,28.91L42.07,30.73L29.91,30.90L29.90,35.44L33.68,35.36L34.99,36.84L35.17,38.56L28.47,39.15L28.47,42.71L28.39,44.54L31.60,46.90L31.49,48.60L32.96,50.40L32.91,53.19L31.58,60.77L29.97,69.74L29.15,73.94L27.84,74.03L26.69,73.15L23.34,73.14L22.05,74.76L19.68,74.77L17.16,75.81L15.99,75.49L8.01,80.36L7.48,83.91L5.40,87.44L6.42,89.35L5.67,90.56L2.57,91.89L1.43,94.40L2.17,95.73L0.12,97.68L2.21,99.15L2.65,101.22L3.33,103.29L4.81,104.22L6.28,106.35L7.63,108.50L5.67,110.96L9.22,110.96L11.95,111.66L13.30,113.74L13.10,115.20L18.88,115.20L21.04,113.96L24.70,111.11L25.02,113.15L24.33,115.77L24.33,118.26L24.33,120.28L24.33,122.40L27.64,122.71L29.28,121.83L32.95,121.87L37.81,122.53L38.04,123.45L40.40,122.69L43.18,119.87L45.33,120.24L46.32,118.87L50.38,116.85L53.09,114.47L57.73,113.82L60.81,113.99L61.61,112.82L62.40,114.80L62.72,116.78L62.05,118.29L62.19,120.97L62.99,122.29L62.18,123.46L63.33,127.80L64.15,127.50L64.59,129.58L65.95,129.68L67.72,131.15L69.08,132.82L72.26,133.41L74.27,132.86L77.04,134.51L78.55,134.18L79.98,135.78L83.39,137.66Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Norte: R$ 465.860.664,2; 14.093 operações</title></path><path d="M187.02,77.60L186.78,77.79L185.80,78.56L185.67,78.66L183.95,80.01L181.76,81.71L183.69,80.60L185.58,80.90L185.87,81.05L186.70,81.15L187.09,80.91L187.65,80.93L188.16,81.40L188.44,81.98L189.50,82.19L190.95,83.68L190.97,83.79L191.22,85.18L191.25,85.37L191.24,86.48L191.30,86.89L191.66,88.20L191.30,89.44L191.34,89.98L191.05,90.59L190.83,91.42L190.65,92.45L190.46,93.72L189.48,95.37L190.14,96.77L191.31,97.54L194.29,101.22L195.79,100.45L197.22,100.03L198.25,101.32L197.68,103.09L196.37,103.56L195.51,104.64L194.12,108.00L197.04,110.96L196.96,113.33L198.18,114.51L198.39,115.76L200.20,116.52L201.51,117.01L203.59,116.32L202.89,118.48L200.68,119.67L197.62,124.31L197.57,125.08L198.44,126.15L200.79,126.76L201.02,126.89L200.56,126.89L199.00,126.94L199.17,128.25L198.80,129.95L198.93,130.32L198.92,132.12L200.17,133.23L200.17,133.23L199.57,135.10L199.24,136.47L200.79,136.21L199.45,137.26L199.49,139.08L201.11,138.93L200.10,140.15L199.90,141.90L200.07,144.07L199.97,144.35L201.17,145.67L202.27,146.56L201.45,148.82L201.42,148.88L201.32,150.30L201.33,150.30L201.80,152.31L203.47,152.07L204.36,151.30L206.60,150.00L210.66,147.36L213.04,146.03L213.87,145.82L215.67,146.04L217.56,146.44L217.31,146.79L216.86,148.05L218.07,149.15L219.38,149.87L219.38,149.87L219.69,149.69L221.94,148.69L224.12,149.51L225.95,150.77L226.69,151.08L226.95,151.30L228.40,152.02L228.49,152.10L230.05,152.43L231.77,151.93L231.82,151.92L232.13,152.19L234.32,154.15L234.98,154.75L234.99,154.76L235.14,155.80L235.22,156.55L236.57,156.76L238.92,155.86L239.76,156.00L240.16,156.45L241.06,156.94L241.56,156.68L243.10,156.99L243.88,157.73L245.41,158.40L245.39,160.45L244.68,160.90L244.01,161.63L242.54,163.29L242.59,163.42L241.91,164.81L241.86,164.87L241.68,164.79L240.63,166.68L240.86,167.64L240.45,168.16L241.06,168.82L241.32,169.12L242.32,170.03L243.07,170.89L243.19,170.89L243.27,172.04L243.20,172.66L243.21,172.67L245.44,174.09L247.19,175.23L248.46,172.78L250.15,171.56L251.01,170.53L250.62,168.81L251.15,164.83L251.94,160.89L252.37,159.07L252.77,156.72L252.19,153.98L252.03,151.81L251.75,147.71L251.87,147.01L252.08,145.57L252.35,143.08L252.23,142.91L252.20,142.87L252.08,141.96L252.23,141.64L252.35,139.61L252.58,138.34L253.46,137.79L254.98,136.89L257.01,136.16L257.18,135.94L258.98,133.90L259.97,132.54L260.86,131.32L261.46,130.31L262.71,127.73L263.94,125.58L264.53,124.49L265.29,123.56L266.15,122.09L267.46,120.56L268.76,119.74L270.10,119.06L270.75,118.78L271.43,117.68L271.73,117.10L273.37,115.57L273.87,114.77L274.29,114.16L274.64,113.68L275.11,113.12L276.78,111.51L277.02,111.19L277.40,110.58L278.02,110.06L278.36,109.66L278.68,109.12L279.06,108.47L279.70,107.38L279.86,107.01L280.06,106.45L280.17,105.77L280.45,105.19L281.08,103.44L281.31,102.42L281.46,101.92L281.80,101.12L282.04,100.51L281.94,99.68L281.92,99.48L281.89,98.55L282.00,97.55L282.22,96.39L282.20,95.36L281.93,94.00L281.82,93.81L281.74,93.44L281.53,92.63L281.34,91.93L281.29,91.59L281.05,90.74L281.03,89.91L280.57,88.64L280.56,88.46L280.12,87.72L280.10,87.41L279.93,86.27L279.69,85.66L279.33,84.55L279.16,83.61L278.96,82.92L278.45,81.95L278.05,81.14L276.36,80.02L275.11,79.76L274.26,79.63L273.33,79.57L272.88,79.76L271.38,79.94L270.67,79.78L268.45,79.78L267.44,79.00L265.40,78.82L264.81,78.35L264.58,77.99L262.51,76.64L260.86,75.07L260.32,74.75L258.14,72.74L257.59,72.05L256.31,70.73L254.97,69.81L253.39,68.75L252.49,68.15L251.53,67.73L250.81,67.15L249.27,66.12L248.04,65.37L246.81,64.78L245.21,63.84L242.12,63.45L241.52,63.38L240.55,63.69L236.87,64.09L235.28,64.23L234.46,64.12L232.92,63.82L231.97,63.06L231.65,63.05L228.80,62.58L226.89,62.66L225.78,62.10L223.09,60.89L220.48,60.06L219.88,61.10L218.18,61.31L217.86,60.73L217.71,60.61L215.43,62.96L214.93,63.13L214.09,63.07L214.73,62.66L215.33,61.74L215.74,61.61L215.62,60.96L214.75,60.90L214.68,60.92L214.41,61.01L213.05,63.35L212.43,64.99L212.05,65.12L211.74,65.09L211.23,64.89L211.31,64.03L211.32,63.40L212.00,61.89L213.42,60.05L212.67,58.64L211.36,59.73L211.12,59.62L211.84,57.81L212.03,56.80L211.57,55.90L209.85,54.85L209.59,54.75L209.14,54.43L207.39,53.91L206.47,54.70L206.58,52.80L205.38,53.85L204.40,52.38L203.17,51.79L203.12,51.75L203.07,51.71L202.70,51.93L201.64,50.78L200.85,51.85L200.44,54.88L199.33,55.74L199.99,56.99L199.70,57.95L198.44,60.58L198.46,60.99L196.78,62.89L196.73,65.48L194.12,68.86L194.18,69.15L193.76,71.00L191.90,72.78L189.50,76.38L188.52,76.43L187.02,77.60ZM212.53,62.83L211.78,63.47L211.41,64.66L212.55,64.50L212.53,62.83Z" fill="#6B94BC" stroke="white" stroke-width="0.8"><title>Nordeste: R$ 1.982.344.045,2; 61.300 operações</title></path><path d="M155.58,202.43L157.24,199.95L157.66,198.50L158.67,197.95L159.40,196.82L159.27,195.82L160.04,194.77L161.11,194.00L161.46,191.69L161.51,191.65L162.58,190.55L163.13,189.76L164.81,189.22L165.59,187.89L165.60,187.81L165.36,185.69L166.07,183.37L166.86,183.41L166.84,182.24L167.47,181.54L167.52,181.35L168.15,180.97L169.39,179.43L170.26,178.27L170.86,177.73L172.23,177.64L172.59,177.13L174.28,177.44L174.54,177.19L174.79,177.19L176.06,176.69L176.50,176.63L177.31,177.37L177.89,176.86L178.21,176.56L179.61,175.70L180.29,175.13L180.59,175.00L182.49,175.27L184.74,175.47L185.24,175.17L185.56,175.29L187.01,175.94L187.53,176.40L188.17,176.03L188.20,175.97L188.86,175.81L189.51,175.36L190.01,175.07L190.03,174.57L191.31,173.99L191.46,173.82L192.36,173.09L191.73,171.59L192.15,169.51L190.54,168.89L190.62,168.57L190.72,167.95L193.48,165.45L192.77,163.59L191.13,161.75L192.08,159.91L192.18,158.76L192.17,158.66L193.42,157.88L194.74,157.80L195.80,157.47L195.25,155.59L195.31,153.25L194.94,151.61L197.81,151.61L197.98,151.57L197.56,149.87L197.98,149.07L200.33,150.84L201.32,150.30L201.42,148.88L201.45,148.82L202.27,146.56L201.17,145.67L199.97,144.35L200.07,144.07L199.90,141.90L200.10,140.15L201.11,138.93L199.49,139.08L199.45,137.26L200.79,136.21L198.98,136.73L198.59,135.52L198.39,136.34L197.03,136.58L195.45,137.29L191.57,138.69L190.31,137.64L189.51,140.17L188.65,139.17L185.98,138.96L186.17,137.90L183.90,138.82L183.48,137.80L183.02,139.06L183.05,137.69L180.93,135.38L180.87,135.48L180.17,136.50L178.29,135.96L177.35,138.76L173.46,136.62L170.56,135.30L171.41,133.66L171.78,132.45L169.67,134.28L169.12,135.80L167.88,134.27L168.31,132.88L167.64,127.64L167.98,126.59L167.76,124.65L168.41,122.89L168.45,119.96L168.46,119.95L169.79,117.75L171.18,114.06L166.71,113.76L163.41,113.56L156.55,113.10L153.94,112.91L150.24,112.65L146.96,112.40L143.23,112.12L139.58,111.86L136.83,111.64L130.56,111.13L128.47,110.95L127.64,110.89L124.76,110.65L121.97,109.31L120.93,107.43L118.13,106.25L117.78,102.38L116.41,100.52L115.94,98.48L114.21,96.16L112.48,99.56L113.14,101.44L112.02,106.55L107.08,106.58L97.77,106.54L89.40,106.55L90.22,107.42L89.16,110.35L90.17,112.54L89.46,113.17L89.71,115.20L90.28,118.22L89.64,122.30L90.51,122.31L93.60,122.34L97.49,122.33L97.98,123.08L100.97,123.28L101.27,125.45L100.00,126.59L102.39,132.06L100.59,134.05L99.96,136.51L98.40,138.66L98.12,139.09L98.01,140.07L95.69,141.79L97.40,142.51L98.04,143.95L97.53,146.26L98.83,148.47L99.04,151.90L96.65,151.90L99.08,154.62L99.55,160.32L104.62,160.41L109.54,160.62L112.88,160.32L111.77,165.14L112.33,166.92L115.23,169.31L116.98,169.66L118.38,174.53L116.76,180.25L114.25,185.47L116.21,187.00L113.99,188.39L116.40,193.94L116.03,199.32L115.24,202.24L118.68,202.85L122.04,203.27L123.52,203.77L126.77,202.14L127.11,202.91L130.73,203.67L131.28,204.37L132.38,206.59L132.01,207.74L132.92,210.54L132.77,212.28L133.59,215.40L134.91,215.94L139.08,214.78L140.93,215.50L141.94,216.49L142.78,215.99L143.40,215.03L143.40,214.60L143.63,213.75L143.78,213.32L144.29,211.99L145.71,211.39L146.05,210.84L146.64,208.82L148.25,207.46L148.84,207.11L149.47,206.88L150.28,206.30L150.44,206.08L151.57,205.01L153.68,203.78L155.12,202.93L155.58,202.43ZM162.58,151.13L164.86,150.67L163.16,151.02L163.06,151.16L162.58,151.13Z" fill="#CAD8E8" stroke="white" stroke-width="0.8"><title>Centro-Oeste: R$ 834.276.168,26; 25.728 operações</title></path><path d="M189.51,175.36L188.86,175.81L188.20,175.97L188.17,176.03L187.53,176.40L187.01,175.94L185.56,175.29L185.24,175.17L184.74,175.47L182.49,175.27L180.59,175.00L180.29,175.13L179.61,175.70L178.21,176.56L177.89,176.86L177.31,177.37L176.50,176.63L176.06,176.69L174.79,177.19L174.54,177.19L174.28,177.44L172.59,177.13L172.23,177.64L170.86,177.73L170.26,178.27L169.39,179.43L168.15,180.97L167.52,181.35L167.47,181.54L166.84,182.24L166.86,183.41L166.07,183.37L165.36,185.69L165.60,187.81L165.59,187.89L164.81,189.22L163.13,189.76L162.58,190.55L161.51,191.65L161.46,191.69L161.11,194.00L160.04,194.77L159.27,195.82L159.40,196.82L158.67,197.95L157.66,198.50L157.24,199.95L155.58,202.43L155.12,202.93L153.68,203.78L151.57,205.01L150.44,206.08L150.92,206.05L151.12,205.91L152.76,205.94L152.90,205.98L154.53,206.04L155.19,205.98L155.37,206.00L156.31,206.12L157.08,206.32L157.30,205.70L157.42,205.39L158.16,205.48L158.20,205.48L159.11,205.93L159.19,206.02L159.44,206.15L160.43,206.42L161.06,206.34L161.08,206.34L161.88,206.57L162.39,206.30L163.20,206.40L163.45,206.45L164.06,206.81L164.33,206.92L165.57,207.31L165.75,207.23L166.12,207.34L166.87,207.84L167.07,208.45L168.21,208.13L168.64,208.11L169.01,208.33L170.21,208.20L170.35,208.43L171.33,208.46L171.84,208.37L172.42,208.12L172.99,208.47L173.00,208.50L174.00,209.27L174.10,209.35L174.17,209.44L174.84,209.87L175.48,210.83L175.41,211.32L175.69,212.10L175.51,212.57L175.66,213.50L175.86,213.67L175.97,214.51L175.62,214.84L176.14,215.48L176.24,215.40L178.17,218.29L178.17,218.92L178.18,219.12L178.20,219.21L178.50,221.05L178.86,220.84L179.07,220.91L180.63,220.85L181.36,220.86L183.33,221.23L183.12,222.60L182.89,223.22L183.19,223.81L185.47,223.14L186.51,225.42L187.85,223.58L191.41,220.86L193.84,219.23L195.14,217.82L196.49,217.04L197.25,216.65L198.78,215.99L199.04,215.79L199.39,215.95L200.64,214.97L202.73,214.26L205.95,214.62L205.73,213.90L206.81,212.96L209.46,211.21L210.79,211.45L212.25,209.00L214.81,209.04L216.86,208.19L217.47,208.20L219.15,209.18L221.14,208.91L221.24,207.43L221.65,206.84L222.92,206.59L223.01,206.83L223.01,206.95L222.46,207.76L223.10,208.63L225.78,208.35L227.65,208.34L228.38,208.36L230.13,208.32L230.62,207.52L230.59,206.85L230.46,205.91L230.55,205.65L231.71,204.60L232.64,203.76L233.69,203.29L236.64,202.29L237.73,200.96L237.25,198.85L237.88,196.57L238.13,195.77L238.97,194.37L239.34,193.43L239.75,193.21L240.69,192.71L242.08,191.06L242.82,189.50L243.25,188.95L243.42,187.59L243.69,187.29L245.44,184.95L247.04,182.20L246.82,180.70L246.63,177.88L247.19,175.23L245.44,174.09L243.21,172.67L243.20,172.66L243.27,172.04L243.19,170.89L243.07,170.89L242.32,170.03L241.32,169.12L241.06,168.82L240.45,168.16L240.86,167.64L240.63,166.68L241.68,164.79L241.86,164.87L241.91,164.81L242.59,163.42L242.54,163.29L244.01,161.63L244.68,160.90L245.39,160.45L245.41,158.40L243.88,157.73L243.10,156.99L241.56,156.68L241.06,156.94L240.16,156.45L239.76,156.00L238.92,155.86L236.57,156.76L235.22,156.55L235.14,155.80L234.99,154.76L234.98,154.75L234.32,154.15L232.13,152.19L231.82,151.92L231.77,151.93L230.05,152.43L228.49,152.10L228.40,152.02L226.95,151.30L226.69,151.08L225.95,150.77L224.12,149.51L221.94,148.69L219.69,149.69L219.38,149.87L219.38,149.87L218.07,149.15L216.86,148.05L217.31,146.79L217.56,146.44L215.67,146.04L213.87,145.82L213.04,146.03L210.66,147.36L206.60,150.00L204.36,151.30L203.47,152.07L201.80,152.31L201.33,150.30L201.32,150.30L200.33,150.84L197.98,149.07L197.56,149.87L197.98,151.57L197.81,151.61L194.94,151.61L195.31,153.25L195.25,155.59L195.80,157.47L194.74,157.80L193.42,157.88L192.17,158.66L192.18,158.76L192.08,159.91L191.13,161.75L192.77,163.59L193.48,165.45L190.72,167.95L190.62,168.57L190.54,168.89L192.15,169.51L191.73,171.59L192.36,173.09L191.46,173.82L191.31,173.99L190.03,174.57L190.01,175.07L189.51,175.36ZM218.39,209.18L218.40,209.11L217.49,209.24L217.49,209.26L218.39,209.18Z" fill="#003B70" stroke="white" stroke-width="0.8"><title>Sudeste: R$ 3.630.597.253,23; 117.467 operações</title></path><path d="M179.07,220.91L178.86,220.84L178.50,221.05L178.20,219.21L178.18,219.12L178.17,218.92L178.17,218.29L176.24,215.40L176.14,215.48L175.62,214.84L175.97,214.51L175.86,213.67L175.66,213.50L175.51,212.57L175.69,212.10L175.41,211.32L175.48,210.83L174.84,209.87L174.17,209.44L174.10,209.35L174.00,209.27L173.00,208.50L172.99,208.47L172.42,208.12L171.84,208.37L171.33,208.46L170.35,208.43L170.21,208.20L169.01,208.33L168.64,208.11L168.21,208.13L167.07,208.45L166.87,207.84L166.12,207.34L165.75,207.23L165.57,207.31L164.33,206.92L164.06,206.81L163.45,206.45L163.20,206.40L162.39,206.30L161.88,206.57L161.08,206.34L161.06,206.34L160.43,206.42L159.44,206.15L159.19,206.02L159.11,205.93L158.20,205.48L158.16,205.48L157.42,205.39L157.30,205.70L157.08,206.32L156.31,206.12L155.37,206.00L155.19,205.98L154.53,206.04L152.90,205.98L152.76,205.94L151.12,205.91L150.92,206.05L150.44,206.08L150.28,206.30L149.47,206.88L148.84,207.11L148.25,207.46L146.64,208.82L146.05,210.84L145.71,211.39L144.29,211.99L143.78,213.32L143.63,213.75L143.40,214.60L143.40,215.03L142.78,215.99L141.94,216.49L142.12,218.70L141.87,219.08L141.71,220.25L141.65,220.75L141.61,221.00L140.71,223.48L140.59,224.72L139.54,226.45L140.79,227.99L141.87,227.21L142.96,226.95L144.06,227.42L145.08,228.17L145.13,228.75L145.30,229.77L145.91,230.71L146.36,231.67L146.51,231.89L146.60,232.21L146.24,233.49L146.24,233.59L146.01,234.27L145.94,234.73L146.06,235.81L146.32,236.48L146.34,236.83L146.36,237.19L145.92,237.63L145.17,238.81L143.60,239.50L143.20,239.78L142.43,240.37L141.96,240.82L140.58,241.06L139.45,241.53L138.79,241.66L137.50,242.63L136.81,243.29L136.43,243.74L134.80,244.32L134.35,244.56L134.10,245.04L133.64,245.42L131.25,246.54L131.82,247.80L130.44,248.25L127.27,251.46L125.36,252.86L123.98,255.02L120.71,257.62L120.04,259.00L118.12,260.49L120.93,261.25L121.57,260.02L124.86,260.65L127.51,263.03L129.43,264.86L129.52,266.99L132.63,265.20L135.02,268.22L136.54,268.44L138.95,269.54L140.73,271.10L144.38,273.27L145.98,274.31L146.33,275.31L146.56,276.37L149.93,278.34L151.43,277.13L153.92,274.65L153.93,278.19L152.41,280.19L150.31,279.32L149.94,280.83L147.82,282.64L147.44,285.76L148.16,286.16L152.81,282.84L155.36,278.13L157.70,274.76L156.79,272.08L158.30,270.70L158.33,270.01L159.76,268.46L161.73,267.23L162.37,265.48L163.69,262.65L163.24,260.83L163.43,259.59L163.64,259.48L165.15,261.07L165.20,262.02L168.33,260.63L168.89,261.02L167.86,262.81L167.37,265.10L164.31,267.37L163.89,269.69L162.52,269.94L160.86,271.92L158.29,273.04L157.84,274.63L159.62,273.02L164.26,270.03L166.74,267.77L170.39,262.81L170.99,261.40L171.19,260.90L171.57,259.90L171.94,259.03L172.26,258.37L172.34,258.19L172.67,257.56L173.28,256.50L173.36,256.37L174.21,255.19L174.87,254.34L175.36,253.72L176.28,252.69L177.29,251.68L177.91,251.16L178.65,250.58L181.02,249.23L182.11,247.26L182.63,245.61L182.73,244.40L182.97,244.11L183.05,243.68L184.53,240.84L183.41,240.54L182.92,239.88L182.86,239.17L183.04,239.12L183.54,238.40L182.98,238.64L182.96,238.04L182.68,237.31L182.58,236.97L182.73,236.35L182.44,235.95L182.29,235.57L182.41,234.58L182.51,234.34L182.92,233.66L183.10,231.61L182.91,230.23L183.24,229.34L183.76,228.34L184.62,227.42L184.97,226.75L186.51,225.42L185.47,223.14L183.19,223.81L182.89,223.22L183.12,222.60L183.33,221.23L181.36,220.86L180.63,220.85L179.07,220.91ZM148.10,232.43L148.10,232.43L148.10,232.43L148.10,232.43ZM146.49,225.73L146.70,225.69L146.69,225.70L146.49,225.73ZM148.48,210.53L148.48,210.53L148.49,210.53L148.48,210.53Z" fill="#97B3CF" stroke="white" stroke-width="0.8"><title>Sul: R$ 1.263.931.144,04; 43.761 operações</title></path><text x="105" y="80" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Norte</text><text x="227" y="97" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Nordeste</text><text x="140" y="153" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Centro-Oeste</text><text x="200" y="191" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Sudeste</text><text x="147" y="242" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="2.5" fill="#001F4D" font-size="10" font-weight="700">Sul</text></svg>
+      <div class="map-data"><table><thead><tr><th>Região</th><th>Valor</th><th>Operações</th></tr></thead><tbody><tr><td><i style="background:#CAD8E8"></i>Norte</td><td>R$ 465,86 milhões</td><td>14.093</td></tr><tr><td><i style="background:#6B94BC"></i>Nordeste</td><td>R$ 1,98 bilhões</td><td>61.300</td></tr><tr><td><i style="background:#CAD8E8"></i>Centro-Oeste</td><td>R$ 834,28 milhões</td><td>25.728</td></tr><tr><td><i style="background:#003B70"></i>Sudeste</td><td>R$ 3,63 bilhões</td><td>117.467</td></tr><tr><td><i style="background:#97B3CF"></i>Sul</td><td>R$ 1,26 bilhões</td><td>43.761</td></tr></tbody>
+      <tfoot><tr><td>Total das UFs</td><td>R$ 8,18 bilhões</td><td>262.349</td></tr></tfoot></table>
+      </div></div></section><div class="footer">Dados: aba Estados. Malha geográfica: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE, API de Malhas</a>. As cores representam o volume dentro de cada programa.</div></div>
+      </body></html>
