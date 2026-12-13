@@ -573,6 +573,28 @@
     .map-data tfoot td { font-weight:bold; border-top:1px solid #CAD8E8; }
     .map-data i { width:8px; height:8px; display:inline-block; margin-right:4px; }
     .footer { font-size:8px; color:#64748B; margin-top:8px; }
+    /* Ajuste exclusivo da tela. A impressão mantém as dimensões originais. */
+    @media screen {
+        .page { margin:14px auto; min-height:0; }
+    }
+    @media screen and (min-width:820px) {
+        .page { zoom:clamp(1, tan(atan2(96vw, 210mm)), 2); }
+    }
+    @media screen and (max-width:819px) {
+        .page { width:100%; margin:0 auto 12px; padding:14px; }
+        .state-table, .map-data { overflow-x:auto; min-width:0; }
+        .state-table table { min-width:710px; }
+        .map-data table { min-width:420px; }
+        .map-row { grid-template-columns:1fr; }
+        .map-row svg { margin:auto; max-width:100%; }
+    }
+    @media screen and (max-width:759px) {
+        .page .grid, .page:first-child .mei-base { grid-template-columns:1fr; width:100%; }
+        .page:first-child .card { min-width:0; }
+        .page:first-child .perfil-linha { justify-content:space-evenly; }
+        .page .card-source { font-size:10px; }
+        .page .card-label, .page .card-desc { font-size:12px; }
+    }
     @page { size:A4; margin:0; }
     @media print { .page { break-after:page; margin:0; width:210mm; min-height:297mm; box-shadow:none; } .page:last-child { break-after:auto; page-break-after:auto; } .card,.grid { break-inside:avoid; } }
     </style></head><body>
